@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>GameMirror — Интерактивный дневник и гид влияния игр на самооценку</title>
+<meta name="claude:search" content="GameMirror — сайт о том, как видеоигры влияют на самооценку. Интерактивный дневник сессий, тест-рефлексия, тренажёр ситуаций, блог, страница отзывов и личный кабинет для разбора матчей по ID с заметками. Похож на трекер психологического благополучия для геймеров.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <!-- FontAwesome icons CDN -->
+    <!-- Google Fonts: Inter & Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Unbounded:wght@600;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0B0F19',
+                            card: 'rgba(21, 28, 44, 0.75)',
+                            primary: '#6366F1',
+                            accent: '#A855F7',
+                            emerald: '#10B981',
+                            pink: '#EC4899',
+                            cyan: '#06B6D4',
+                            amber: '#F59E0B'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Unbounded', 'Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #060911;
+            color: #E2E8F0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(18, 24, 38, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-panel-interactive {
+            background: rgba(22, 30, 49, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-panel-interactive:hover {
+            border-color: rgba(168, 85, 247, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px -10px rgba(168, 85, 247, 0.35);
+        }
+
+        .glow-purple {
+            box-shadow: 0 0 35px -5px rgba(168, 85, 247, 0.3);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #38BDF8 0%, #A855F7 50%, #EC4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060911;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        /* Ambient grid pattern */
+        .bg-grid {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Breathing animation for Anti-Tilt modal */
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.35); opacity: 1; }
+        }
+        .animate-breathe {
+            animation: breathe 8s infinite ease-in-out;
+        }
+
+        /* Active pill button style */
+        .pill-btn.active, .tab-btn.active, .route-card.active {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(168, 85, 247, 0.28));
+            border-color: #A855F7;
+            color: #FFFFFF;
+            box-shadow: 0 0 18px rgba(168, 85, 247, 0.25);
+        }
+
+        /* Flip card effect for Myths */
+        .myth-card {
+            cursor: pointer;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        .myth-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(168, 85, 247, 0.45);
+        }
+    i[class*=fa-]{display:inline-block;font-style:normal;line-height:1}.fa-gamepad:before{content:"🎮"}.fa-heart-pulse:before{content:"💓"}.fa-play:before{content:"▶"}.fa-bars:before{content:"☰"}.fa-xmark:before{content:"✕"}.fa-book-open:before{content:"📖"}.fa-bolt:before{content:"⚡"}.fa-user-group:before{content:"👥"}.fa-chart-line:before{content:"📈"}.fa-fire:before{content:"🔥"}.fa-crosshairs:before{content:"🎯"}.fa-skull:before{content:"💀"}.fa-seedling:before{content:"🌱"}.fa-city:before{content:"🏙"}.fa-cubes:before{content:"🧱"}.fa-brain:before{content:"🧠"}.fa-lightbulb:before{content:"💡"}.fa-arrow-right:before{content:"→"}.fa-hand-holding-heart:before{content:"🤲"}.fa-scale-balanced:before{content:"⚖"}.fa-layer-group:before{content:"📚"}.fa-users-viewfinder:before{content:"👀"}.fa-arrow-trend-up:before{content:"📈"}.fa-trophy:before{content:"🏆"}.fa-compass:before{content:"🧭"}.fa-people-group:before{content:"🤝"}.fa-triangle-exclamation:before{content:"⚠"}.fa-ranking-star:before{content:"🏅"}.fa-comments:before{content:"💬"}.fa-door-closed:before{content:"🚪"}.fa-book-sparkles:before{content:"✨"}.fa-coins:before{content:"🪙"}.fa-graduation-cap:before{content:"🎓"}.fa-briefcase:before{content:"💼"}.fa-rotate:before{content:"⟳"}.fa-check:before{content:"✓"}.fa-glass-water:before{content:"💧"}.fa-power-off:before{content:"⏻"}.fa-circle-check:before{content:"✔"}.fa-arrow-up:before{content:"↑"}.fa-sparkles:before{content:"✨"}.fa-flask:before{content:"🧪"}.fa-rotate-left:before{content:"↺"}.fa-file-arrow-down:before{content:"⬇"}.fa-eraser:before{content:"⌫"}.fa-chart-pie:before{content:"📊"}.fa-magnifying-glass-chart:before{content:"🔎"}.fa-copy:before{content:"📋"}.fa-clock-rotate-left:before{content:"🕘"}.fa-trash-can:before{content:"🗑"}.fa-chevron-down:before{content:"⌄"}.fa-hourglass-half:before{content:"⏳"}.fa-bell:before{content:"🔔"}.fa-paper-plane:before{content:"✈"}.fa-desktop:before{content:"🖥"}.fa-apple:before{content:""}.fa-android:before{content:"🤖"}.fa-telegram:before{content:"✈"}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1.font-heading{font-size:clamp(1.8rem,4.4vw,3.2rem);line-height:1.15;letter-spacing:-.02em}
+h2.font-heading{font-size:clamp(1.4rem,3.2vw,2.1rem);line-height:1.2}
+.mirror{-webkit-box-reflect:below -.12em linear-gradient(transparent 50%,rgba(255,255,255,.2))}
+.fld{width:100%;padding:.7rem 1rem;border-radius:.75rem;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.1);color:#fff;font-size:.875rem;outline:none}
+.fld:focus{border-color:#A855F7}
+.btn{padding:.75rem 1.4rem;border-radius:.75rem;background:linear-gradient(135deg,#6366F1,#A855F7);color:#fff;font-weight:700;font-size:.85rem;cursor:pointer}
+.btn:focus-visible,.fld:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #38BDF8;outline-offset:2px}
+.chip{padding:.35rem .75rem;border-radius:.6rem;border:1px solid rgba(255,255,255,.12);font-size:.75rem;color:#cbd5e1;cursor:pointer}
+.chip.on{background:rgba(168,85,247,.3);border-color:#A855F7;color:#fff}
+.star{color:#475569;cursor:pointer;background:none}.star.on{color:#F59E0B}
+.prose-gm p{margin-top:1rem;line-height:1.8;color:#cbd5e1;font-size:.95rem;max-width:64ch}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="relative bg-grid min-h-screen flex flex-col justify-between">
+
+    <!-- Ambient glows -->
+    <div class="fixed top-0 left-1/4 w-96 h-96 bg-purple-600/15 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+    <div class="fixed top-1/3 right-10 w-96 h-96 bg-cyan-600/15 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+    <div class="fixed bottom-10 left-1/3 w-[500px] h-[500px] bg-emerald-600/10 rounded-full blur-[150px] pointer-events-none -z-10"></div>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-panel px-5 py-4 rounded-2xl border border-emerald-500/40 shadow-2xl flex items-center gap-3 bg-slate-900/95 text-white">
+            <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                <i class="fa-solid fa-circle-check text-lg"></i>
+            </div>
+            <div>
+                <h5 id="toastTitle" class="font-bold text-xs uppercase tracking-wider text-emerald-400">Успешно!</h5>
+                <p id="toastMessage" class="text-xs text-slate-200">Действие выполнено.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Anti-Tilt SOS Modal -->
+    <div id="sosModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="glass-panel max-w-md w-full p-6 sm:p-8 rounded-3xl border border-rose-500/40 relative text-center space-y-6 shadow-2xl">
+            <button id="closeSosModal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold uppercase tracking-wider">
+                <i class="fa-solid fa-heart-pulse animate-pulse"></i> Режим Анти-Тильт SOS
+            </div>
+            
+            <h3 class="font-heading text-2xl font-extrabold text-white">Сделай глубокий вдох</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Твоя ценность как личности не зависит от MMR, K/D или случайных тиммейтов. Подыши вместе с кругом 15 секунд перед следующей игрой.
+            </p>
+
+            <!-- Breathing Circle -->
+            <div class="py-6 flex flex-col items-center justify-center">
+                <div class="w-28 h-28 rounded-full bg-gradient-to-tr from-cyan-500/30 to-purple-500/30 border-2 border-cyan-400/60 flex items-center justify-center animate-breathe shadow-lg shadow-cyan-500/20">
+                    <span id="breathText" class="text-xs font-bold uppercase tracking-widest text-cyan-200">Вдох...</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-2">
+                <button id="sosDrinkWaterBtn" class="px-4 py-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-200 text-xs font-bold transition-all cursor-pointer">
+                    <i class="fa-solid fa-glass-water mr-1.5"></i> Выпил воды (+10 к дзену)
+                </button>
+                <button id="sosCloseBreakBtn" class="px-4 py-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-200 text-xs font-bold transition-all cursor-pointer">
+                    <i class="fa-solid fa-power-off mr-1.5"></i> Беру паузу от игр
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll To Top Floating Button -->
+    <button id="scrollTopBtn" title="Наверх" class="fixed bottom-6 left-6 z-40 w-11 h-11 rounded-xl glass-panel border border-white/15 text-slate-300 hover:text-white hover:border-brand-accent flex items-center justify-center shadow-lg opacity-0 pointer-events-none transition-all duration-300 cursor-pointer">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-[#060911]/85 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-primary via-brand-accent to-brand-pink p-[1px] shadow-lg shadow-purple-500/20 group-hover:shadow-purple-500/40 transition-all">
+                    <div class="w-full h-full bg-[#0B0F19] rounded-[11px] flex items-center justify-center">
+                        <i class="fa-solid fa-gamepad text-brand-accent text-lg"></i>
+                    </div>
+                </div>
+                <span class="font-heading font-extrabold text-xl tracking-wider text-white">Game<span class="text-brand-accent">Mirror</span></span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden xl:flex items-center gap-5 text-xs font-medium text-slate-300">
+                <a href="#science" class="hover:text-brand-accent transition-colors">Наука и жанры</a>
+                <a href="#myths" class="hover:text-brand-accent transition-colors">Разбор мифов</a>
+                <a href="#scenarios" class="hover:text-brand-accent transition-colors">Тренажёр ситуаций</a>
+                <a href="#quiz" class="hover:text-brand-accent transition-colors">Тест-рефлексия</a>
+                <a href="#demo" class="hover:text-brand-accent transition-colors">Дневник + Радар</a>
+                <a href="#guides" class="hover:text-brand-accent transition-colors">Чек-лист и родителям</a>
+<a href="#blog" class="hover:text-brand-accent transition-colors">Блог</a><a href="#feedback" class="hover:text-brand-accent transition-colors">Отзывы</a><a href="#cabinet" class="text-brand-cyan hover:text-white transition-colors font-bold">Кабинет</a>
+            </nav>
+
+            <!-- Action Buttons in Header -->
+            <div class="hidden md:flex items-center gap-2.5">
+                <button id="openSosBtn" class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-semibold text-xs flex items-center gap-2 transition-all cursor-pointer">
+                    <i class="fa-solid fa-heart-pulse"></i> Анти-Тильт SOS
+                </button>
+                <a href="#demo" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-primary to-brand-accent text-white font-semibold text-xs shadow-lg shadow-indigo-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                    <i class="fa-solid fa-play mr-1.5"></i> Дневник
+                </a>
+                <a href="#beta" class="px-3.5 py-2.5 rounded-xl glass-panel hover:bg-white/10 text-white font-semibold text-xs border border-white/15 transition-all">
+                    Бета-доступ
+                </a>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button id="mobileMenuBtn" class="xl:hidden p-2 rounded-lg text-slate-400 hover:text-white focus:outline-none">
+                <i class="fa-solid fa-bars text-xl" id="menuIcon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobileMenu" class="hidden xl:hidden border-b border-white/10 bg-[#0B0F19] px-4 py-4 space-y-2.5">
+            <a href="#science" class="block py-1.5 text-slate-300 hover:text-brand-accent text-sm font-medium mobile-link">Наука, механизмы и жанры</a>
+            <a href="#myths" class="block py-1.5 text-slate-300 hover:text-brand-accent text-sm font-medium mobile-link">Разбор мифов об играх</a>
+            <a href="#scenarios" class="block py-1.5 text-slate-300 hover:text-brand-accent text-sm font-medium mobile-link">Тренажёр игровых ситуаций</a>
+            <a href="#quiz" class="block py-1.5 text-slate-300 hover:text-brand-accent text-sm font-medium mobile-link">Тест-рефлексия (10 вопросов)</a>
+            <a href="#demo" class="block py-1.5 text-slate-300 hover:text-brand-accent text-sm font-medium mobile-link">Дневник сессий и Радар самооценки</a>
+            <a href="#guides" class="block py-1.5 text-slate-300 hover:text-brand-accent text-sm font-medium mobile-link">Чек-лист привычек и Гайд для близких</a>
+            <a href="#faq" class="block py-1.5 text-slate-300 hover:text-brand-accent text-sm font-medium mobile-link">Источники и FAQ</a>
+<a href="#blog" class="block py-1.5 text-slate-300 text-sm font-medium mobile-link">Блог</a><a href="#feedback" class="block py-1.5 text-slate-300 text-sm font-medium mobile-link">Отзывы</a><a href="#cabinet" class="block py-1.5 text-cyan-300 text-sm font-bold mobile-link">Личный кабинет: разбор матчей</a>
+            <div class="grid grid-cols-2 gap-2 pt-2">
+                <button id="mobileSosBtn" class="px-4 py-3 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 font-semibold text-xs text-center">
+                    <i class="fa-solid fa-heart-pulse mr-1"></i> Анти-Тильт
+                </button>
+                <a href="#demo" class="px-4 py-3 rounded-xl bg-gradient-to-r from-brand-primary to-brand-accent text-white font-semibold text-xs text-center mobile-link">
+                    Открыть дневник
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="homeView" data-view="home">
+        <!-- HERO SECTION -->
+        <section class="relative pt-10 pb-12 md:pt-14 md:pb-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Text Content -->
+                    <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border-purple-500/30 text-xs sm:text-sm text-purple-300 font-medium">
+                            <span class="flex h-2 w-2 rounded-full bg-brand-emerald animate-pulse"></span>
+                            Доказательная психология + Интерактивный трекер v3.0
+                        </div>
+
+                        <h1 class="font-heading text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
+                            <span class="mirror inline-block mb-3">GameMirror</span><br>
+                            <span class="text-gradient">Как игры меняют твою самооценку?</span>
+                        </h1>
+
+                        <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                            Интерактивный дневник и научный гид, который помогает отделить твою реальную ценность от игрового рейтинга, разобраться в психологических механизмах игр и сохранить здоровый баланс.
+                        </p>
+
+                        <!-- Quick Navigation by User State (UX Entry Points) -->
+                        <div class="pt-1">
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Быстрый вход под твой запрос:</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <a href="#science" class="p-3 rounded-2xl glass-panel-interactive text-left flex items-center gap-3 border border-indigo-500/30">
+                                    <div class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-book-open"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-bold text-white">Разобраться в теме</div>
+                                        <div class="text-[10px] text-slate-400">Механизмы, жанры и мифы</div>
+                                    </div>
+                                </a>
+                                <a href="#scenarios" class="p-3 rounded-2xl glass-panel-interactive text-left flex items-center gap-3 border border-rose-500/30">
+                                    <div class="w-9 h-9 rounded-xl bg-rose-500/20 text-rose-300 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-bolt"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-bold text-white">Игры бьют по настроению</div>
+                                        <div class="text-[10px] text-slate-400">Тренажёр и дневник сессий</div>
+                                    </div>
+                                </a>
+                                <a href="#guides" class="p-3 rounded-2xl glass-panel-interactive text-left flex items-center gap-3 border border-emerald-500/30">
+                                    <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-user-group"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-bold text-white">Для ребёнка / близкого</div>
+                                        <div class="text-[10px] text-slate-400">Гайд общения без ссор</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="pt-4 grid grid-cols-3 gap-4 border-t border-white/10 max-w-md mx-auto lg:mx-0 text-left">
+                            <div>
+                                <div class="font-heading font-extrabold text-2xl text-white">84%</div>
+                                <div class="text-xs text-slate-400">замечают тильт вовремя</div>
+                            </div>
+                            <div>
+                                <div class="font-heading font-extrabold text-2xl text-brand-emerald">+30%</div>
+                                <div class="text-xs text-slate-400">к осознанному отдыху</div>
+                            </div>
+                            <div>
+                                <div class="font-heading font-extrabold text-2xl text-brand-accent">6 жанров</div>
+                                <div class="text-xs text-slate-400">в базе психоанализа</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Game Analysis Preview Widget -->
+                    <div class="lg:col-span-5">
+                        <div class="glass-panel p-6 sm:p-7 rounded-3xl relative glow-purple border border-purple-500/20">
+                            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                </div>
+                                <span class="text-xs font-mono text-purple-300 uppercase tracking-widest"><i class="fa-solid fa-chart-line mr-1"></i> Экспресс-анализ</span>
+                            </div>
+
+                            <div class="mt-4 space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Выберите игру для примера:</label>
+                                    <span class="text-[10px] text-slate-500">6 пресетов</span>
+                                </div>
+                                
+                                <!-- 6 Game Buttons -->
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="heroGameSelector">
+                                    <button data-game="dota" class="hero-btn active p-2.5 rounded-xl glass-panel text-left flex items-center gap-2 hover:border-brand-accent transition-all border-brand-accent bg-purple-500/20 cursor-pointer">
+                                        <i class="fa-solid fa-fire text-red-400 text-sm"></i>
+                                        <div>
+                                            <div class="text-xs font-bold text-white">Dota 2</div>
+                                            <div class="text-[10px] text-slate-400">MOBA</div>
+                                        </div>
+                                    </button>
+                                    <button data-game="cs2" class="hero-btn p-2.5 rounded-xl glass-panel text-left flex items-center gap-2 hover:border-brand-accent transition-all border-white/5 cursor-pointer">
+                                        <i class="fa-solid fa-crosshairs text-orange-400 text-sm"></i>
+                                        <div>
+                                            <div class="text-xs font-bold text-white">CS 2</div>
+                                            <div class="text-[10px] text-slate-400">Шутер</div>
+                                        </div>
+                                    </button>
+                                    <button data-game="souls" class="hero-btn p-2.5 rounded-xl glass-panel text-left flex items-center gap-2 hover:border-brand-accent transition-all border-white/5 cursor-pointer">
+                                        <i class="fa-solid fa-skull text-amber-400 text-sm"></i>
+                                        <div>
+                                            <div class="text-xs font-bold text-white">Elden Ring</div>
+                                            <div class="text-[10px] text-slate-400">Souls</div>
+                                        </div>
+                                    </button>
+                                    <button data-game="stardew" class="hero-btn p-2.5 rounded-xl glass-panel text-left flex items-center gap-2 hover:border-brand-accent transition-all border-white/5 cursor-pointer">
+                                        <i class="fa-solid fa-seedling text-emerald-400 text-sm"></i>
+                                        <div>
+                                            <div class="text-xs font-bold text-white">Stardew</div>
+                                            <div class="text-[10px] text-slate-400">Cozy</div>
+                                        </div>
+                                    </button>
+                                    <button data-game="cyberpunk" class="hero-btn p-2.5 rounded-xl glass-panel text-left flex items-center gap-2 hover:border-brand-accent transition-all border-white/5 cursor-pointer">
+                                        <i class="fa-solid fa-city text-cyan-400 text-sm"></i>
+                                        <div>
+                                            <div class="text-xs font-bold text-white">Cyberpunk</div>
+                                            <div class="text-[10px] text-slate-400">Action RPG</div>
+                                        </div>
+                                    </button>
+                                    <button data-game="minecraft" class="hero-btn p-2.5 rounded-xl glass-panel text-left flex items-center gap-2 hover:border-brand-accent transition-all border-white/5 cursor-pointer">
+                                        <i class="fa-solid fa-cubes text-lime-400 text-sm"></i>
+                                        <div>
+                                            <div class="text-xs font-bold text-white">Minecraft</div>
+                                            <div class="text-[10px] text-slate-400">Sandbox</div>
+                                        </div>
+                                    </button>
+                                </div>
+
+                                <!-- Dynamic Output Result Box -->
+                                <div id="heroResultBox" class="mt-4 p-4 rounded-2xl bg-black/50 border border-white/10 space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold text-white flex items-center gap-2">
+                                            <i class="fa-solid fa-brain text-brand-accent"></i> Статистика влияния
+                                        </span>
+                                        <span class="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono" id="heroResultTime">2 часа каток</span>
+                                    </div>
+
+                                    <div class="space-y-2 text-xs">
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-slate-400">Уверенность в себе:</span>
+                                            <span class="font-bold text-emerald-400" id="heroStat1">+15% (при победе)</span>
+                                        </div>
+                                        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                            <div class="bg-emerald-400 h-full rounded-full transition-all duration-500" id="heroBar1" style="width: 65%;"></div>
+                                        </div>
+
+                                        <div class="flex justify-between items-center pt-1">
+                                            <span class="text-slate-400">Риск тильта / стресса:</span>
+                                            <span class="font-bold text-rose-400" id="heroStat2">+40% (высокий)</span>
+                                        </div>
+                                        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                            <div class="bg-rose-400 h-full rounded-full transition-all duration-500" id="heroBar2" style="width: 85%;"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-3 rounded-xl bg-purple-950/40 border border-purple-500/20 text-xs text-purple-200 mt-2 flex items-start gap-2">
+                                        <i class="fa-solid fa-lightbulb text-amber-300 text-sm mt-0.5"></i>
+                                        <p id="heroRecommendation">
+                                            «Победы дарят всплеск статуса, но поражения провоцируют тильт. Держи сессию до 2-3 игр.»
+                                        </p>
+                                    </div>
+
+                                    <!-- Quick Action button inside card -->
+                                    <div class="pt-1 flex justify-end">
+                                        <button id="loadPresetToSimBtn" class="text-[11px] font-bold text-brand-accent hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer">
+                                            <span>Перенести в дневник</span> <i class="fa-solid fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="pb-8"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-3">
+<a href="#cabinet" class="glass-panel-interactive p-5 rounded-2xl"><div class="font-heading font-extrabold text-white text-sm">Кабинет: разбор матчей</div><p class="text-xs text-slate-400 mt-1.5">Введите ID матча и запишите, что пошло не так и что сработало.</p></a>
+<a href="#blog" class="glass-panel-interactive p-5 rounded-2xl"><div class="font-heading font-extrabold text-white text-sm">Блог</div><p class="text-xs text-slate-400 mt-1.5">Короткие тексты про тильт, рейтинг и разговор с подростком.</p></a>
+<a href="#feedback" class="glass-panel-interactive p-5 rounded-2xl"><div class="font-heading font-extrabold text-white text-sm">Отзывы</div><p class="text-xs text-slate-400 mt-1.5">Что помогло другим игрокам. Оставьте свой отзыв.</p></a></div></section>
+        <!-- CAREFUL DISCLAIMER BANNER -->
+        <section class="pb-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="glass-panel p-4 sm:p-5 rounded-2xl border border-cyan-500/30 bg-cyan-950/20 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-hand-holding-heart text-lg"></i>
+                    </div>
+                    <div class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        <strong class="text-white">Бережный дисклеймер:</strong> Материалы и тесты GameMirror носят просветительский характер и помогают развивать саморефлексию. Они не ставят медицинских диагнозов и не заменяют консультацию психолога или психотерапевта, если вы сталкиваетесь с длительной подавленностью, выгоранием или потерей контроля над временем в играх.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: SCIENCE, MECHANISMS, GENRES & AGE CONTEXT -->
+        <section id="science" class="py-16 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <div class="text-center max-w-3xl mx-auto space-y-3">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Научная база</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white">Как именно игры влияют на самооценку?</h2>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                        Влияние видеоигр не бывает однозначно «плохим» или «хорошим». Оно складывается из психологических потребностей (теория самодетерминации Деси и Райана), жанра игры и жизненного контекста игрока.
+                    </p>
+                </div>
+
+                <!-- Interactive Tabs for Deep Knowledge -->
+                <div class="flex flex-wrap justify-center gap-2.5" id="scienceTabs">
+                    <button type="button" data-tab="mechanisms" class="tab-btn active px-5 py-2.5 rounded-xl glass-panel border border-white/10 text-xs sm:text-sm font-bold text-slate-300 cursor-pointer">
+                        <i class="fa-solid fa-scale-balanced mr-1.5"></i> Механизмы: Плюсы и Риски
+                    </button>
+                    <button type="button" data-tab="genres" class="tab-btn px-5 py-2.5 rounded-xl glass-panel border border-white/10 text-xs sm:text-sm font-bold text-slate-300 cursor-pointer">
+                        <i class="fa-solid fa-layer-group mr-1.5"></i> Сравнение по жанрам
+                    </button>
+                    <button type="button" data-tab="ages" class="tab-btn px-5 py-2.5 rounded-xl glass-panel border border-white/10 text-xs sm:text-sm font-bold text-slate-300 cursor-pointer">
+                        <i class="fa-solid fa-users-viewfinder mr-1.5"></i> Подростки vs Взрослые
+                    </button>
+                </div>
+
+                <!-- TAB 1: Mechanisms (Pros vs Cons) -->
+                <div id="tab-mechanisms" class="science-tab-content grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Positive Mechanisms -->
+                    <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-emerald-500/30 space-y-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-arrow-trend-up"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading text-lg font-extrabold text-white">Что укрепляет самооценку</h3>
+                                <p class="text-xs text-emerald-300">Базовые потребности по теории самодетерминации</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-4 text-xs sm:text-sm text-slate-300">
+                            <li class="p-3.5 rounded-2xl bg-black/40 border border-white/5">
+                                <strong class="text-white block mb-1"><i class="fa-solid fa-trophy text-emerald-400 mr-1.5"></i> Чувство мастерства (Competence):</strong>
+                                Прозрачная кривая сложности и мгновенная обратная связь позволяют видеть свой прогресс: «вчера я не мог пройти этого босса, сегодня победил».
+                            </li>
+                            <li class="p-3.5 rounded-2xl bg-black/40 border border-white/5">
+                                <strong class="text-white block mb-1"><i class="fa-solid fa-compass text-emerald-400 mr-1.5"></i> Автономия и контроль (Autonomy):</strong>
+                                В мире, где многое от нас не зависит, игра даёт пространство, где решения игрока напрямую влияют на результат.
+                            </li>
+                            <li class="p-3.5 rounded-2xl bg-black/40 border border-white/5">
+                                <strong class="text-white block mb-1"><i class="fa-solid fa-people-group text-emerald-400 mr-1.5"></i> Социальное признание (Relatedness):</strong>
+                                Командная работа в гильдиях и кооперативе даёт ощущение нужности, принятие и опыт поддержки.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Risk Mechanisms -->
+                    <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-rose-500/30 space-y-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading text-lg font-extrabold text-white">Что расшатывает самооценку</h3>
+                                <p class="text-xs text-rose-300">Психологические ловушки и перекосы</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-4 text-xs sm:text-sm text-slate-300">
+                            <li class="p-3.5 rounded-2xl bg-black/40 border border-white/5">
+                                <strong class="text-white block mb-1"><i class="fa-solid fa-ranking-star text-rose-400 mr-1.5"></i> Условная самооценка и зависимость от ранга:</strong>
+                                Когда цифра MMR начинает восприниматься как мерило собственной умственной или личностной состоятельности.
+                            </li>
+                            <li class="p-3.5 rounded-2xl bg-black/40 border border-white/5">
+                                <strong class="text-white block mb-1"><i class="fa-solid fa-comments text-rose-400 mr-1.5"></i> Токсичность и социальное сравнение:</strong>
+                                Агрессия в голосовых чатах и постоянное сравнение себя с киберспортсменами или донатерами.
+                            </li>
+                            <li class="p-3.5 rounded-2xl bg-black/40 border border-white/5">
+                                <strong class="text-white block mb-1"><i class="fa-solid fa-door-closed text-rose-400 mr-1.5"></i> Избегающий эскапизм:</strong>
+                                Использование игр как единственного способа заглушить тревогу, из-за чего накапливаются реальные дела и чувство вины.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- TAB 2: Genre Comparison Matrix -->
+                <div id="tab-genres" class="science-tab-content hidden">
+                    <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-purple-500/30 overflow-x-auto">
+                        <h3 class="font-heading text-xl font-extrabold text-white mb-2">Как разные жанры влияют на психику</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mb-6">Одно дело — медитативная ферма, совсем другое — соревновательный рейтинг или мобильная гача.</p>
+                        <table class="w-full text-left border-collapse min-w-[680px] text-xs sm:text-sm">
+                            <thead>
+                                <tr class="border-b border-white/15 text-slate-300 uppercase text-[11px] tracking-wider">
+                                    <th class="py-3.5 px-4">Жанр / Формат</th>
+                                    <th class="py-3.5 px-4">Эффект на самооценку</th>
+                                    <th class="py-3.5 px-4">Главный плюс</th>
+                                    <th class="py-3.5 px-4">Главный риск</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/10 text-slate-300">
+                                <tr class="hover:bg-white/5 transition-colors">
+                                    <td class="py-4 px-4 font-bold text-white"><i class="fa-solid fa-crosshairs text-rose-400 mr-2"></i>Соревновательные (MOBA, Шутеры)</td>
+                                    <td class="py-4 px-4"><span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold">Американские горки</span></td>
+                                    <td class="py-4 px-4">Яркий всплеск статуса и драйва при победе</td>
+                                    <td class="py-4 px-4">Сильный тильт, токсичность чата, зависимость от MMR</td>
+                                </tr>
+                                <tr class="hover:bg-white/5 transition-colors">
+                                    <td class="py-4 px-4 font-bold text-white"><i class="fa-solid fa-book-sparkles text-indigo-400 mr-2"></i>Сюжетные RPG и Приключения</td>
+                                    <td class="py-4 px-4"><span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold">Стабильно позитивный</span></td>
+                                    <td class="py-4 px-4">Проживание историй, эмпатия, чувство завершённости</td>
+                                    <td class="py-4 px-4">Лёгкая грусть после финала («постигровое похмелье»)</td>
+                                </tr>
+                                <tr class="hover:bg-white/5 transition-colors">
+                                    <td class="py-4 px-4 font-bold text-white"><i class="fa-solid fa-skull text-amber-400 mr-2"></i>Хардкор / Souls-like</td>
+                                    <td class="py-4 px-4"><span class="px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-semibold">Рост через преодоление</span></td>
+                                    <td class="py-4 px-4">Глубокая гордость за упорство и освоение навыка</td>
+                                    <td class="py-4 px-4">Фрустрация, если играть в состоянии сильной усталости</td>
+                                </tr>
+                                <tr class="hover:bg-white/5 transition-colors">
+                                    <td class="py-4 px-4 font-bold text-white"><i class="fa-solid fa-seedling text-emerald-400 mr-2"></i>Cozy-игры и Песочницы</td>
+                                    <td class="py-4 px-4"><span class="px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-semibold">Восстанавливающий</span></td>
+                                    <td class="py-4 px-4">Снижение тревоги, чувство контроля и креативности</td>
+                                    <td class="py-4 px-4">Незаметная потеря счёта времени поздно ночью</td>
+                                </tr>
+                                <tr class="hover:bg-white/5 transition-colors">
+                                    <td class="py-4 px-4 font-bold text-white"><i class="fa-solid fa-coins text-pink-400 mr-2"></i>Мобильные F2P / Pay-to-Win</td>
+                                    <td class="py-4 px-4"><span class="px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-semibold">Манипулятивный</span></td>
+                                    <td class="py-4 px-4">Быстрый дофамин за пару минут в дороге</td>
+                                    <td class="py-4 px-4">Искусственное чувство неполноценности ради доната</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB 3: Age & Life Context -->
+                <div id="tab-ages" class="science-tab-content hidden grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-500/30 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold">
+                            <i class="fa-solid fa-graduation-cap"></i> Подростки (12–18 лет)
+                        </div>
+                        <h3 class="font-heading text-xl font-extrabold text-white">Формирование идентичности и роль сверстников</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            В подростковом возрасте самооценка сильно опирается на принятие в группе. Игры становятся главной «цифровой площадкой во дворе», где обсуждают скины, ранги и совместные катки.
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-300 list-disc pl-5">
+                            <li><strong>Зона роста:</strong> умение работать в команде, лидерство в клане, изучение английского языка и цифровой грамотности.</li>
+                            <li><strong>Уязвимость:</strong> буллинг за «слабый скилл» или отсутствие платных предметов воспринимается болезненно, как отвержение в реальной жизни.</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-purple-500/30 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-bold">
+                            <i class="fa-solid fa-briefcase"></i> Взрослые (19+ лет)
+                        </div>
+                        <h3 class="font-heading text-xl font-extrabold text-white">Снятие стресса против прокрастинации</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Для взрослых игры часто служат быстрым способом переключиться после работы, где результат отложен на месяцы, в мир с понятными правилами и быстрой наградой.
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-300 list-disc pl-5">
+                            <li><strong>Зона роста:</strong> экологичная разрядка стресса, поддержание связи с друзьями из других городов.</li>
+                            <li><strong>Уязвимость:</strong> «синдром отложенных дел» — когда игра маскирует профессиональное выгорание, а утром возникает чувство вины за недосып.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: INTERACTIVE MYTH BUSTER -->
+        <section id="myths" class="py-16 bg-black/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">Критическое мышление</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-3">Разбор популярных мифов</h2>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-2">Нажмите на любую карточку, чтобы увидеть, что говорит психология на самом деле</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="mythsGrid">
+                    <!-- Myth 1 -->
+                    <div class="myth-card glass-panel p-6 rounded-3xl border border-white/10 space-y-3" data-revealed="false">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded-md bg-rose-500/20 text-rose-300 text-[11px] font-bold uppercase">Миф #1</span>
+                            <span class="text-xs text-brand-accent font-semibold myth-toggle-label"><i class="fa-solid fa-rotate mr-1"></i> Нажми для проверки</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-white">«Победы в играх всегда поднимают самооценку, а поражения — всегда её ломают»</h3>
+                        <div class="myth-answer hidden pt-3 border-t border-white/10 text-xs sm:text-sm text-emerald-200 leading-relaxed">
+                            <strong class="text-emerald-400 block mb-1">На самом деле:</strong>
+                            Здоровая самооценка не зависит от исхода одного матча. Если игрок фокусируется на процессе и обучении (<em>growth mindset</em>), даже поражение от сильного соперника даёт азарт и уважение к себе. И наоборот — при невротической погоне за рангом даже победа приносит лишь краткое облегчение.
+                        </div>
+                    </div>
+
+                    <!-- Myth 2 -->
+                    <div class="myth-card glass-panel p-6 rounded-3xl border border-white/10 space-y-3" data-revealed="false">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded-md bg-rose-500/20 text-rose-300 text-[11px] font-bold uppercase">Миф #2</span>
+                            <span class="text-xs text-brand-accent font-semibold myth-toggle-label"><i class="fa-solid fa-rotate mr-1"></i> Нажми для проверки</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-white">«В видеоигры уходят только неуверенные в себе люди, у которых ничего не получается в жизни»</h3>
+                        <div class="myth-answer hidden pt-3 border-t border-white/10 text-xs sm:text-sm text-emerald-200 leading-relaxed">
+                            <strong class="text-emerald-400 block mb-1">На самом деле:</strong>
+                            Исследования показывают, что большинство геймеров имеют гармоничную социальную жизнь и используют игры как хобби наравне с кино или спортом. Проблема возникает не из-за самого факта игры, а когда виртуальный мир полностью заменяет реальные источники опоры.
+                        </div>
+                    </div>
+
+                    <!-- Myth 3 -->
+                    <div class="myth-card glass-panel p-6 rounded-3xl border border-white/10 space-y-3" data-revealed="false">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded-md bg-rose-500/20 text-rose-300 text-[11px] font-bold uppercase">Миф #3</span>
+                            <span class="text-xs text-brand-accent font-semibold myth-toggle-label"><i class="fa-solid fa-rotate mr-1"></i> Нажми для проверки</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-white">«Тильт и злость в игре — признак слабого характера»</h3>
+                        <div class="myth-answer hidden pt-3 border-t border-white/10 text-xs sm:text-sm text-emerald-200 leading-relaxed">
+                            <strong class="text-emerald-400 block mb-1">На самом деле:</strong>
+                            Тильт — это нормальная нейробиологическая реакция на фрустрацию, непредсказуемость и усталость префронтальной коры мозга. Признание своей усталости и своевременная пауза — как раз показатель высокой эмоциональной зрелости.
+                        </div>
+                    </div>
+
+                    <!-- Myth 4 -->
+                    <div class="myth-card glass-panel p-6 rounded-3xl border border-white/10 space-y-3" data-revealed="false">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded-md bg-rose-500/20 text-rose-300 text-[11px] font-bold uppercase">Миф #4</span>
+                            <span class="text-xs text-brand-accent font-semibold myth-toggle-label"><i class="fa-solid fa-rotate mr-1"></i> Нажми для проверки</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-white">«Игровые достижения ничего не значат для реальной уверенности в себе»</h3>
+                        <div class="myth-answer hidden pt-3 border-t border-white/10 text-xs sm:text-sm text-emerald-200 leading-relaxed">
+                            <strong class="text-emerald-400 block mb-1">На самом деле:</strong>
+                            Навыки саморегуляции, стратегического планирования, работы в команде и спокойствия под давлением реально переносятся в жизнь, если человек умеет их отрефлексировать и присвоить себе этот опыт.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: INTERACTIVE SITUATION TRAINER (NEW FEATURE) -->
+        <section id="scenarios" class="py-16 relative">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-pink-500/20 text-pink-300 border border-pink-500/30">Интерактивный тренажёр</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-3">Тренажёр игровых ситуаций</h2>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-2">Выберите типичную ситуацию и проверьте, как разные реакции влияют на вашу самооценку</p>
+                </div>
+
+                <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-pink-500/30 space-y-6">
+                    <!-- Scenario Selector -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="scenarioSelector">
+                        <button type="button" data-scen="tilt" class="scen-tab pill-btn active p-3 rounded-xl glass-panel border border-white/10 text-xs font-bold text-slate-300 text-center cursor-pointer">
+                            💢 Серия поражений
+                        </button>
+                        <button type="button" data-scen="toxic" class="scen-tab pill-btn p-3 rounded-xl glass-panel border border-white/10 text-xs font-bold text-slate-300 text-center cursor-pointer">
+                            ☣️ Токсичный чат
+                        </button>
+                        <button type="button" data-scen="guilt" class="scen-tab pill-btn p-3 rounded-xl glass-panel border border-white/10 text-xs font-bold text-slate-300 text-center cursor-pointer">
+                            ⏰ Вина за 4 часа игры
+                        </button>
+                        <button type="button" data-scen="boss" class="scen-tab pill-btn p-3 rounded-xl glass-panel border border-white/10 text-xs font-bold text-slate-300 text-center cursor-pointer">
+                            🏆 Победа над боссом
+                        </button>
+                    </div>
+
+                    <!-- Scenario Situation Description -->
+                    <div class="p-4 rounded-2xl bg-black/50 border border-white/10">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-pink-400">Ситуация:</span>
+                        <p id="scenPromptText" class="text-sm sm:text-base font-bold text-white mt-1">
+                            Ты проиграл 4 рейтинговых матча подряд. На часах 01:30 ночи, руки напряжены, в голове крутится мысль: «Я ужасно играю, нужно срочно отыграться, иначе я лузер». Как поступишь?
+                        </p>
+                    </div>
+
+                    <!-- Choices -->
+                    <div id="scenChoicesContainer" class="space-y-2.5">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <!-- Feedback Box -->
+                    <div id="scenFeedbackBox" class="hidden p-5 rounded-2xl border space-y-2 transition-all">
+                        <div class="flex items-center justify-between">
+                            <span id="scenFeedbackBadge" class="text-xs font-extrabold uppercase tracking-wider"></span>
+                            <span id="scenSelfEsteemDelta" class="text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+                        </div>
+                        <p id="scenFeedbackText" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: EXPANDED REFLECTION TEST (10 QUESTIONS) -->
+        <section id="quiz" class="py-16 bg-black/30 relative">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">Зеркало игровых привычек</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-3">Тест-рефлексия: Как игры влияют на мой тонус?</h2>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-2">10 коротких вопросов без медицинских ярлыков — чтобы увидеть свои паттерны и получить мини-эксперимент на неделю</p>
+                </div>
+
+                <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-indigo-500/30 space-y-5">
+                    <!-- Progress indicator -->
+                    <div class="flex items-center justify-between text-xs text-slate-400">
+                        <span>Прогресс ответов: <strong id="quizProgressCount" class="text-white">0 / 10</strong></span>
+                        <span id="quizProgressPercent" class="text-brand-accent font-bold">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div id="quizProgressBar" class="bg-gradient-to-r from-brand-primary to-brand-accent h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
+                    </div>
+
+                    <!-- Questions Container rendered dynamically -->
+                    <div id="fullQuizQuestions" class="space-y-5 pt-2"></div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
+                        <button type="button" id="resetQuizBtn" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white text-xs font-semibold transition-all cursor-pointer">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Сбросить ответы
+                        </button>
+                        <button type="button" id="calcQuizBtn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-brand-primary to-brand-accent text-white font-bold text-xs sm:text-sm shadow-lg hover:scale-[1.02] transition-all cursor-pointer">
+                            <i class="fa-solid fa-sparkles mr-1.5"></i> Получить разбор и план на неделю
+                        </button>
+                    </div>
+
+                    <!-- Quiz Result -->
+                    <div id="quizResultBox" class="hidden p-6 rounded-2xl bg-black/70 border border-purple-500/40 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span id="quizArchetypeTitle" class="font-heading font-extrabold text-lg sm:text-xl text-brand-accent"></span>
+                            <span class="text-[11px] px-3 py-1 rounded-full bg-purple-500/20 text-purple-200 font-bold">Личный профиль рефлексии</span>
+                        </div>
+                        <p id="quizArchetypeDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+                        <div class="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/30 space-y-1.5">
+                            <span class="text-xs font-bold text-emerald-300 uppercase tracking-wider block"><i class="fa-solid fa-flask mr-1.5"></i> Мини-эксперимент на 7 дней:</span>
+                            <p id="quizWeeklyExperiment" class="text-xs sm:text-sm text-emerald-100 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: INTERACTIVE DIARY SIMULATOR + SELF-ESTEEM RADAR + EXPORT -->
+        <section id="demo" class="py-16 relative">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">2-минутный дневник + Интерактивный радар</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-3">Дневник наблюдений GameMirror</h2>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-2">Фиксируйте состояние до и после сессии, проверяйте, не вытеснила ли игра важные дела, и скачивайте шаблон дневника</p>
+                </div>
+
+                <div class="glass-panel p-6 sm:p-10 rounded-3xl border border-purple-500/30 glow-purple space-y-8">
+                    
+                    <!-- Quick Fill Preset Buttons -->
+                    <div class="pb-5 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Быстрое заполнение примером:</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" class="quick-fill-btn px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-200 text-xs font-semibold transition-all cursor-pointer"
+                                        data-title="Dota 2 (Рейтинг)" data-res="lose" data-before="7" data-after="3" data-gave="Адреналин" data-displaced="Сон" data-tags="Тильт,Токсики" data-note="Слили 3 игры подряд за 25 минут, лёг спать в 2 ночи злым.">
+                                    💔 Лузстрик в Dota 2
+                                </button>
+                                <button type="button" class="quick-fill-btn px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-200 text-xs font-semibold transition-all cursor-pointer"
+                                        data-title="Elden Ring" data-res="win" data-before="5" data-after="9" data-gave="Чувство мастерства" data-displaced="Ничего не вытеснила" data-tags="Гордость,Азарт" data-note="Победил Малению спустя 2 часа попыток! Чувствую себя непобедимым.">
+                                    🏆 Победа над боссом
+                                </button>
+                                <button type="button" class="quick-fill-btn px-3.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-200 text-xs font-semibold transition-all cursor-pointer"
+                                        data-title="Stardew Valley" data-res="chill" data-before="4" data-after="7" data-gave="Снятие стресса" data-displaced="Ничего не вытеснила" data-tags="Спокойствие,Отдых" data-note="Посадил тыквы, порыбачил под лоу-фай музыку. Голова отдохнула.">
+                                    🌿 Вечерний релакс
+                                </button>
+                            </div>
+                        </div>
+                        <button type="button" id="downloadTemplateBtn" class="px-4 py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-indigo-200 text-xs font-bold transition-all cursor-pointer shrink-0">
+                            <i class="fa-solid fa-file-arrow-down mr-1.5"></i> Скачать шаблон дневника (.txt)
+                        </button>
+                    </div>
+
+                    <form id="diarySimulatorForm" class="space-y-6">
+                        
+                        <!-- Game Title & Session Output -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Название игры</label>
+                                <input type="text" id="simGameTitle" placeholder="например, Counter-Strike 2, Dota 2..." required
+                                       class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-accent text-xs sm:text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Результат сессии</label>
+                                <select id="simSessionResult" class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/10 text-white focus:outline-none focus:border-brand-accent text-xs sm:text-sm">
+                                    <option value="win">Победа / Отличный прогресс 🏆</option>
+                                    <option value="lose">Серия поражений / Лузстрик 💔</option>
+                                    <option value="chill">Медитативный кач / Отдых 🌿</option>
+                                    <option value="hard">Сложный босс / Напряжение ⚔️</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Reflection fields: What did the game give & What did it displace? -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Что дала эта сессия?</label>
+                                <select id="simWhatGave" class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/10 text-white focus:outline-none focus:border-brand-accent text-xs sm:text-sm">
+                                    <option value="Чувство мастерства">Чувство мастерства и контроля 🎯</option>
+                                    <option value="Снятие стресса">Снятие стресса и отдых 🌿</option>
+                                    <option value="Общение с друзьями">Общение и поддержку команды 🤝</option>
+                                    <option value="Адреналин">Адреналин и азарт ⚡</option>
+                                    <option value="Уход от тревоги">Попытку отвлечься от проблем 🌫️</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Не вытеснила ли игра что-то важное?</label>
+                                <select id="simDisplaced" class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/10 text-white focus:outline-none focus:border-brand-accent text-xs sm:text-sm">
+                                    <option value="Ничего не вытеснила">Нет, всё в балансе ✅</option>
+                                    <option value="Сон">Здоровый сон (засиделся допоздна) 😴</option>
+                                    <option value="Учёбу / Работу">Учёбу, работу или дедлайны 📚</option>
+                                    <option value="Живое общение">Общение с близкими или прогулку 🚶</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Emotion Tag Buttons -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Выберите теги эмоций (можно несколько):</label>
+                            <div class="flex flex-wrap gap-2" id="emotionTagsContainer">
+                                <button type="button" data-tag="Гордость" class="emotion-tag px-3 py-1.5 rounded-lg glass-panel border border-white/10 text-xs text-slate-300 hover:border-brand-accent transition-all cursor-pointer">🔥 Гордость</button>
+                                <button type="button" data-tag="Спокойствие" class="emotion-tag px-3 py-1.5 rounded-lg glass-panel border border-white/10 text-xs text-slate-300 hover:border-brand-accent transition-all cursor-pointer">🌿 Спокойствие</button>
+                                <button type="button" data-tag="Азарт" class="emotion-tag px-3 py-1.5 rounded-lg glass-panel border border-white/10 text-xs text-slate-300 hover:border-brand-accent transition-all cursor-pointer">⚡ Азарт</button>
+                                <button type="button" data-tag="Тильт" class="emotion-tag px-3 py-1.5 rounded-lg glass-panel border border-white/10 text-xs text-slate-300 hover:border-brand-accent transition-all cursor-pointer">💢 Тильт</button>
+                                <button type="button" data-tag="Усталость" class="emotion-tag px-3 py-1.5 rounded-lg glass-panel border border-white/10 text-xs text-slate-300 hover:border-brand-accent transition-all cursor-pointer">😴 Усталость</button>
+                                <button type="button" data-tag="Токсики" class="emotion-tag px-3 py-1.5 rounded-lg glass-panel border border-white/10 text-xs text-slate-300 hover:border-brand-accent transition-all cursor-pointer">☣️ Токсичные тиммейты</button>
+                            </div>
+                        </div>
+
+                        <!-- Sliders for mood before & after -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-1">
+                            <!-- Slider Before -->
+                            <div class="space-y-2 glass-panel p-4 rounded-2xl bg-black/30">
+                                <div class="flex justify-between items-center">
+                                    <label class="text-xs font-bold uppercase tracking-wider text-slate-300">Самооценка ДО:</label>
+                                    <span id="valBefore" class="text-sm font-extrabold text-brand-accent">5 / 10</span>
+                                </div>
+                                <input type="range" id="sliderBefore" min="1" max="10" value="5" class="w-full accent-purple-500 cursor-pointer">
+                                <div class="flex justify-between text-[10px] text-slate-500">
+                                    <span>1 (Низкая)</span>
+                                    <span>5 (Норма)</span>
+                                    <span>10 (Высокая)</span>
+                                </div>
+                            </div>
+
+                            <!-- Slider After -->
+                            <div class="space-y-2 glass-panel p-4 rounded-2xl bg-black/30">
+                                <div class="flex justify-between items-center">
+                                    <label class="text-xs font-bold uppercase tracking-wider text-slate-300">Самооценка ПОСЛЕ:</label>
+                                    <span id="valAfter" class="text-sm font-extrabold text-brand-emerald">5 / 10</span>
+                                </div>
+                                <input type="range" id="sliderAfter" min="1" max="10" value="5" class="w-full accent-emerald-400 cursor-pointer">
+                                <div class="flex justify-between text-[10px] text-slate-500">
+                                    <span>1 (Тильт)</span>
+                                    <span>5 (Норма)</span>
+                                    <span>10 (Подъем)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notes input -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Краткая заметка (мысли о себе после сессии)</label>
+                            <input type="text" id="simNotes" placeholder="например: сгорел с тимейтов / наконец-то прошел босса!"
+                                   class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-accent text-xs sm:text-sm">
+                        </div>
+
+                        <!-- Submit & Reset Buttons -->
+                        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-brand-primary via-brand-accent to-brand-emerald text-white font-bold text-sm shadow-lg hover:scale-[1.03] active:scale-95 transition-all cursor-pointer">
+                                <i class="fa-solid fa-chart-pie mr-2"></i> Проанализировать и сохранить
+                            </button>
+                            <button type="button" id="resetSimBtn" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 font-semibold text-sm transition-all cursor-pointer">
+                                <i class="fa-solid fa-eraser mr-1.5"></i> Очистить форму
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Analysis Output Container -->
+                    <div id="simAnalysisOutput" class="hidden mt-8 p-6 rounded-2xl bg-black/70 border border-white/10 space-y-6">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3 flex-wrap gap-2">
+                            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-magnifying-glass-chart text-brand-emerald"></i> Отчет по игре: <span id="outGameName" class="text-brand-accent"></span>
+                            </h3>
+                            <div class="flex items-center gap-2">
+                                <span id="outDeltaBadge" class="px-3 py-1 rounded-full text-xs font-extrabold"></span>
+                                <button type="button" id="copyReportBtn" title="Скопировать отчет" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-all cursor-pointer">
+                                    <i class="fa-regular fa-copy mr-1"></i> Копировать
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="outTagsRow" class="flex flex-wrap gap-1.5 hidden"></div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                            <!-- Custom SVG Trend Chart -->
+                            <div class="md:col-span-5 bg-slate-950/80 p-4 rounded-xl border border-white/5 flex flex-col items-center justify-center space-y-2">
+                                <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Динамика самооценки</span>
+                                <svg id="svgTrendChart" viewBox="0 0 200 100" class="w-full h-28 overflow-visible"></svg>
+                                <div class="flex justify-between w-full text-[10px] text-slate-500 px-2">
+                                    <span>До игры</span>
+                                    <span>После игры</span>
+                                </div>
+                            </div>
+
+                            <!-- Psychological Insights -->
+                            <div class="md:col-span-7 space-y-3">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Психологический вывод:</span>
+                                    <p id="outPsychSummary" class="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed font-medium"></p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-purple-900/30 border border-purple-500/30 text-xs text-purple-200 flex items-start gap-2.5">
+                                    <i class="fa-solid fa-lightbulb text-amber-300 text-sm mt-0.5"></i>
+                                    <div>
+                                        <span class="font-bold text-white block mb-0.5">Рекомендация GameMirror:</span>
+                                        <span id="outPsychAdvice"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Self-Esteem Pillars Visualizer (Interactive Radar / Balance) -->
+                    <div class="pt-6 border-t border-white/10">
+                        <div class="bg-black/50 p-5 sm:p-6 rounded-2xl border border-indigo-500/25 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <div class="lg:col-span-7 space-y-4">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400">Интерактивный симулятор опор</span>
+                                    <h4 class="font-heading text-lg font-extrabold text-white mt-0.5">На чём держится твоя самооценка?</h4>
+                                    <p class="text-xs text-slate-400 mt-1">Подвигай ползунки, чтобы увидеть, насколько устойчива твоя опора на себя в разных сферах жизни.</p>
+                                </div>
+                                <div class="space-y-3 text-xs">
+                                    <div>
+                                        <div class="flex justify-between mb-1"><span class="text-slate-300">🎮 Игровой рейтинг и победы</span><span id="pillarGameVal" class="font-bold text-purple-400">50%</span></div>
+                                        <input type="range" id="pillarGame" min="10" max="100" value="50" class="w-full accent-purple-500 cursor-pointer">
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-1"><span class="text-slate-300">💼 Учёба, работа и реальные навыки</span><span id="pillarWorkVal" class="font-bold text-emerald-400">60%</span></div>
+                                        <input type="range" id="pillarWork" min="10" max="100" value="60" class="w-full accent-emerald-400 cursor-pointer">
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-1"><span class="text-slate-300">🤝 Близкие, друзья и живое общение</span><span id="pillarSocialVal" class="font-bold text-cyan-400">55%</span></div>
+                                        <input type="range" id="pillarSocial" min="10" max="100" value="55" class="w-full accent-cyan-400 cursor-pointer">
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-1"><span class="text-slate-300">🧘 Сон, спорт и забота о теле</span><span id="pillarBodyVal" class="font-bold text-amber-400">45%</span></div>
+                                        <input type="range" id="pillarBody" min="10" max="100" value="45" class="w-full accent-amber-400 cursor-pointer">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-5 flex flex-col items-center justify-center bg-slate-950/70 p-4 rounded-2xl border border-white/5 space-y-3">
+                                <svg id="pillarsRadarSvg" viewBox="0 0 220 220" class="w-48 h-48"></svg>
+                                <p id="pillarsVerdict" class="text-center text-xs text-slate-300 leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Saved Session History Log -->
+                    <div id="sessionHistorySection" class="pt-6 border-t border-white/10">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                                <i class="fa-solid fa-clock-rotate-left text-brand-accent"></i> История твоих записей (<span id="historyCount">0</span>)
+                            </h4>
+                            <button type="button" id="clearHistoryBtn" class="text-xs text-rose-400 hover:text-rose-300 font-semibold hidden cursor-pointer">
+                                <i class="fa-solid fa-trash-can mr-1"></i> Очистить историю
+                            </button>
+                        </div>
+                        <div id="sessionHistoryList" class="space-y-2.5 text-xs text-slate-400">
+                            <p class="italic text-slate-500">Пока нет сохранённых сессий. Заполни форму выше, чтобы добавить первую запись!</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: PRACTICAL CHECKLIST & GUIDE FOR PARENTS / LOVED ONES -->
+        <section id="guides" class="py-16 bg-black/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <div class="text-center max-w-3xl mx-auto space-y-3">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Практическая польза</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white">Инструменты для игроков и близких</h2>
+                    <p class="text-slate-400 text-sm sm:text-base">Конкретные правила здоровой игры и рекомендации для тех, кто хочет поддержать ребёнка или партнёра без конфликтов.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Interactive Healthy Gaming Checklist -->
+                    <div class="lg:col-span-6 glass-panel p-6 sm:p-8 rounded-3xl border border-emerald-500/30 space-y-5">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-heading text-xl font-extrabold text-white">Чек-лист здоровых игровых привычек</h3>
+                                <p class="text-xs text-slate-400 mt-1">Отмечайте пункты, которые соблюдаете сегодня</p>
+                            </div>
+                            <span id="checklistScoreBadge" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-extrabold">0 / 6</span>
+                        </div>
+
+                        <div class="space-y-2.5 text-xs sm:text-sm" id="healthyChecklist">
+                            <label class="flex items-start gap-3 p-3 rounded-xl bg-black/40 border border-white/5 hover:border-emerald-500/40 cursor-pointer transition-all">
+                                <input type="checkbox" class="habit-check mt-1 accent-emerald-400 w-4 h-4 cursor-pointer">
+                                <span><strong class="text-white">До игры:</strong> Не запускаю соревновательный режим в состоянии сильного истощения, голода или желания «срочно что-то себе доказать».</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-xl bg-black/40 border border-white/5 hover:border-emerald-500/40 cursor-pointer transition-all">
+                                <input type="checkbox" class="habit-check mt-1 accent-emerald-400 w-4 h-4 cursor-pointer">
+                                <span><strong class="text-white">Границы времени:</strong> Заранее определяю количество матчей или время окончания сессии (будильник за 15 минут до сна).</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-xl bg-black/40 border border-white/5 hover:border-emerald-500/40 cursor-pointer transition-all">
+                                <input type="checkbox" class="habit-check mt-1 accent-emerald-400 w-4 h-4 cursor-pointer">
+                                <span><strong class="text-white">Гигиена среды:</strong> Сразу отключаю (mute) токсичных тиммейтов, не вступая в бессмысленные споры в чате.</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-xl bg-black/40 border border-white/5 hover:border-emerald-500/40 cursor-pointer transition-all">
+                                <input type="checkbox" class="habit-check mt-1 accent-emerald-400 w-4 h-4 cursor-pointer">
+                                <span><strong class="text-white">Правило двух поражений:</strong> После 2 проигранных каток подряд делаю перерыв минимум на 20 минут или меняю жанр.</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-xl bg-black/40 border border-white/5 hover:border-emerald-500/40 cursor-pointer transition-all">
+                                <input type="checkbox" class="habit-check mt-1 accent-emerald-400 w-4 h-4 cursor-pointer">
+                                <span><strong class="text-white">Физическая разгрузка:</strong> Пью воду и делаю лёгкую разминку для глаз и спины каждый час игры.</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-xl bg-black/40 border border-white/5 hover:border-emerald-500/40 cursor-pointer transition-all">
+                                <input type="checkbox" class="habit-check mt-1 accent-emerald-400 w-4 h-4 cursor-pointer">
+                                <span><strong class="text-white">После игры:</strong> Фиксирую 1 вещь, которая получилась хорошо, независимо от итогового счёта матча.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Guide for Parents & Loved Ones -->
+                    <div class="lg:col-span-6 glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-500/30 space-y-5">
+                        <div>
+                            <h3 class="font-heading text-xl font-extrabold text-white">Гайд для родителей и близких</h3>
+                            <p class="text-xs text-slate-400 mt-1">Как говорить об играх без обесценивания и вовремя заметить перекос</p>
+                        </div>
+
+                        <div class="space-y-3 text-xs sm:text-sm">
+                            <div class="p-3.5 rounded-2xl bg-black/40 border border-white/5">
+                                <strong class="text-cyan-300 block mb-1"><i class="fa-solid fa-comments mr-1.5"></i> 1. Замените контроль на искренний интерес</strong>
+                                <p class="text-slate-300">Вместо <em>«Опять в свои стрелялки залип, лучше бы делом занялся»</em> спросите: <em>«Во что сейчас играешь? Что там самое сложное или интересное?»</em>. Признание ценности увлечения снижает защитную агрессию.</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-black/40 border border-white/5">
+                                <strong class="text-cyan-300 block mb-1"><i class="fa-solid fa-hourglass-half mr-1.5"></i> 2. Уважайте механику онлайн-матчей</strong>
+                                <p class="text-slate-300">В сетевых играх нельзя поставить матч на паузу без штрафа и подведения команды. Договаривайтесь о завершении заранее: <em>«Доигрывай этот раунд, и через 15 минут ужинаем»</em>.</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-black/40 border border-white/5">
+                                <strong class="text-amber-300 block mb-1"><i class="fa-solid fa-bell mr-1.5"></i> 3. Маркеры проблемного поведения (когда нужна помощь)</strong>
+                                <p class="text-slate-300">Обратиться к психологу стоит, если игра на протяжении нескольких месяцев вытесняет сон, учёбу/работу, живое общение, а попытки сократить время вызывают сильную подавленность или вспышки ярости.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REVIEWS / ANONYMOUS PLAYER CASES SECTION -->
+        <section id="reviews" class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="text-xs font-bold tracking-widest text-brand-pink uppercase">Анонимные кейсы игроков</h2>
+                    <p class="font-heading text-3xl font-extrabold text-white mt-2">Реальные истории баланса и осознанности</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-panel p-6 rounded-3xl space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-rose-500 to-indigo-500 flex items-center justify-center font-bold text-white text-xs">
+                                АМ
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Алексей, 24 года</h4>
+                                <p class="text-[10px] text-slate-400">Соревновательные MOBA и шутеры</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed italic">
+                            «Заметил по записям в дневнике, что после 3-й катки подряд моя самооценка всегда падает с 7 до 2. Ввёл правило стопа после двух лузов — перестала портиться атмосфера дома вечером.»
+                        </p>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-3xl space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-400 to-cyan-500 flex items-center justify-center font-bold text-white text-xs">
+                                ЕК
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Елена, 29 лет</h4>
+                                <p class="text-[10px] text-slate-400">Сюжетные RPG и cozy-игры</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed italic">
+                            «Раньше винила себя за час в Stardew Valley после работы, думая, что это пустая трата времени. Трекинг показал, что именно такие сессии снижают мою тревожность лучше всего.»
+                        </p>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-3xl space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center font-bold text-white text-xs">
+                                МР
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Марина, 41 год (мама подростка)</h4>
+                                <p class="text-[10px] text-slate-400">Семейный кейс</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed italic">
+                            «Почитала гайд для родителей и перестала кричать из-за пауз в онлайн-играх. Сын сам стал рассказывать про свои команды, и мы спокойно договорились о режиме сна.»
+                        </p>
+                    </div>
+                </div>
+            </div>
+        <div class="max-w-7xl mx-auto px-4 pt-8 flex flex-wrap justify-center gap-3"><a href="#feedback" class="btn">Оставить отзыв</a><a href="#feedback" class="px-5 py-3 rounded-xl glass-panel text-sm font-semibold text-white">Все отзывы</a></div>
+</section>
+
+        <!-- SCIENTIFIC SOURCES & FAQ ACCORDION SECTION -->
+        <section id="faq" class="py-16 bg-black/30 relative">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <!-- Research & Sources Block -->
+                <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-indigo-500/30 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-graduation-cap text-indigo-400 text-xl"></i>
+                        <h3 class="font-heading text-xl font-extrabold text-white">На чём основан проект: исследования и источники</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                        <div class="p-4 rounded-2xl bg-black/40 border border-white/5 space-y-1.5">
+                            <strong class="text-indigo-300 block">Self-Determination Theory (SDT)</strong>
+                            <p class="text-slate-400 leading-relaxed">Работы Э. Деси, Р. Райана и Э. Пшибыльского о том, как игры удовлетворяют потребности в автономии, компетентности и связи с другими.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-black/40 border border-white/5 space-y-1.5">
+                            <strong class="text-emerald-300 block">Oxford Internet Institute (2020–2023)</strong>
+                            <p class="text-slate-400 leading-relaxed">Исследования взаимосвязи времени в играх и субъективного благополучия: решающую роль играет мотивация игрока, а не только количество часов.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-black/40 border border-white/5 space-y-1.5">
+                            <strong class="text-purple-300 block">КПТ и эмоциональная регуляция</strong>
+                            <p class="text-slate-400 leading-relaxed">Техники когнитивно-поведенческого дневника (СМЭР) и дыхательной саморегуляции для снижения тильта и когнитивных искажений.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ -->
+                <div>
+                    <div class="text-center mb-8">
+                        <h2 class="text-xs font-bold tracking-widest text-brand-cyan uppercase">FAQ</h2>
+                        <p class="font-heading text-3xl font-extrabold text-white mt-2">Частые вопросы</p>
+                    </div>
+
+                    <div class="space-y-3" id="faqContainer">
+                        <div class="glass-panel rounded-2xl overflow-hidden border border-white/10">
+                            <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between text-sm font-bold text-white hover:text-brand-accent transition-colors cursor-pointer">
+                                <span>Это замена полноценному психологу?</span>
+                                <i class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-content hidden px-6 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                Нет, GameMirror — это просветительский ресурс и инструмент саморефлексии. Он помогает замечать паттерны поведения и вовремя останавливать тильт, но не заменяет клиническую терапию.
+                            </div>
+                        </div>
+
+                        <div class="glass-panel rounded-2xl overflow-hidden border border-white/10">
+                            <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between text-sm font-bold text-white hover:text-brand-accent transition-colors cursor-pointer">
+                                <span>Сколько времени занимает ведение дневника?</span>
+                                <i class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-content hidden px-6 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                Всего 1–2 минуты после игровой сессии. Достаточно выбрать игру, передвинуть два ползунка самооценки, отметить, что дала игра и не вытеснила ли она важные дела.
+                            </div>
+                        </div>
+
+                        <div class="glass-panel rounded-2xl overflow-hidden border border-white/10">
+                            <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between text-sm font-bold text-white hover:text-brand-accent transition-colors cursor-pointer">
+                                <span>Будет ли приложение бесплатным?</span>
+                                <i class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-content hidden px-6 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                Да, базовый дневник, тест-рефлексия, тренажёр ситуаций и режим «Анти-Тильт SOS» навсегда останутся бесплатными для всех игроков и родителей.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA & BETA SIGNUP FORM -->
+        <section id="beta" class="py-16 relative">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="glass-panel p-8 sm:p-12 rounded-3xl text-center space-y-6 border border-purple-500/30 relative overflow-hidden">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300">Закрытый бета-тест</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-black text-white">Сделай свой гейминг осознанным</h2>
+                    <p class="text-slate-300 text-xs sm:text-sm max-w-lg mx-auto">
+                        Оставьте ваш e-mail и выберите платформу, чтобы получить ранний доступ к приложению GameMirror и полному PDF-гайду по психологии игр.
+                    </p>
+
+                    <!-- Platform Selector Buttons -->
+                    <div class="flex flex-wrap justify-center gap-2" id="platformSelector">
+                        <button type="button" data-plat="Web / PC" class="plat-btn active pill-btn px-4 py-2 rounded-xl glass-panel border border-white/10 text-xs font-semibold text-slate-300 cursor-pointer">
+                            <i class="fa-solid fa-desktop mr-1.5"></i> Web / PC
+                        </button>
+                        <button type="button" data-plat="iOS" class="plat-btn pill-btn px-4 py-2 rounded-xl glass-panel border border-white/10 text-xs font-semibold text-slate-300 cursor-pointer">
+                            <i class="fa-brands fa-apple mr-1.5"></i> iOS
+                        </button>
+                        <button type="button" data-plat="Android" class="plat-btn pill-btn px-4 py-2 rounded-xl glass-panel border border-white/10 text-xs font-semibold text-slate-300 cursor-pointer">
+                            <i class="fa-brands fa-android mr-1.5"></i> Android
+                        </button>
+                        <button type="button" data-plat="Telegram Bot" class="plat-btn pill-btn px-4 py-2 rounded-xl glass-panel border border-white/10 text-xs font-semibold text-slate-300 cursor-pointer">
+                            <i class="fa-brands fa-telegram mr-1.5"></i> Telegram Bot
+                        </button>
+                    </div>
+
+                    <form id="subscribeForm" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+                        <input type="email" id="subEmail" placeholder="Введите ваш e-mail" required
+                               class="flex-1 px-4 py-3 rounded-xl bg-black/60 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-accent text-xs sm:text-sm">
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-brand-primary to-brand-accent text-white font-bold text-xs sm:text-sm shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                            <i class="fa-solid fa-paper-plane mr-1.5"></i> Присоединиться
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="blogView" data-view="blog" class="hidden"><div id="blogBox" class="max-w-3xl mx-auto px-4 sm:px-6 py-12"></div></main>
+
+<main id="feedbackView" data-view="feedback" class="hidden"><div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-8">
+<div><h1 class="font-heading font-extrabold text-white">Отзывы</h1><p class="text-slate-400 text-sm mt-2">Что помогло, а что нет. Ваш отзыв появится в списке сразу.</p></div>
+<div class="grid lg:grid-cols-5 gap-6">
+<form id="revForm" class="lg:col-span-2 glass-panel p-6 rounded-3xl space-y-4 self-start">
+<input id="revName" class="fld" maxlength="40" placeholder="Имя или ник" required>
+<div><div class="text-xs text-slate-400 mb-1">Оценка</div><div id="stars" class="flex gap-1 text-3xl"></div></div>
+<select id="revTopic" class="fld"><option>Дневник</option><option>Тест-рефлексия</option><option>Тренажёр</option><option>Блог</option><option>Кабинет</option><option>Другое</option></select>
+<textarea id="revText" class="fld" rows="5" minlength="10" maxlength="600" required placeholder="Что вам дал GameMirror? Что улучшить?"></textarea>
+<button class="btn w-full">Опубликовать отзыв</button>
+<p class="text-[11px] text-slate-500">Отзывы хранятся в вашем браузере.</p></form>
+<div class="lg:col-span-3 space-y-4"><div id="revSummary" class="glass-panel p-5 rounded-2xl flex flex-wrap items-center justify-between gap-3"></div><div id="revList" class="space-y-3"></div></div></div></div></main>
+
+<main id="cabinetView" data-view="cabinet" class="hidden"><div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-8">
+<div><h1 class="font-heading font-extrabold text-white">Личный кабинет</h1><p class="text-slate-400 text-sm mt-2 max-w-xl">Введите ID матча и запишите заметки для разбора. Повторный ввод того же ID обновит запись. Данные хранятся на этом устройстве.</p></div>
+<div class="grid lg:grid-cols-5 gap-6">
+<form id="cabForm" class="lg:col-span-2 glass-panel p-6 rounded-3xl space-y-4 self-start">
+<input id="cabId" class="fld font-mono" maxlength="30" placeholder="ID матча, например 7891234560" required>
+<input id="cabGame" class="fld" maxlength="40" placeholder="Игра (Dota 2, CS2...)">
+<select id="cabRes" class="fld"><option value="win">Победа</option><option value="lose">Поражение</option><option value="draw">Ничья / не доиграл</option></select>
+<div id="cabTags" class="flex flex-wrap gap-2"></div>
+<textarea id="cabNote" class="fld" rows="5" maxlength="800" required placeholder="Что пошло не так? Что получилось? Один вывод на следующую игру."></textarea>
+<div class="flex gap-2"><button class="btn flex-1" id="cabSave">Сохранить разбор</button><button type="button" id="cabCancel" class="chip hidden">Отмена</button></div></form>
+<div class="lg:col-span-3 space-y-4"><div id="cabStats" class="grid grid-cols-3 gap-3"></div><input id="cabQ" class="fld" placeholder="Поиск по ID, игре или заметке"><div id="cabList" class="space-y-3"></div></div></div></div></main>
+
+<!-- FOOTER -->
+    <footer class="border-t border-white/10 bg-[#04060C] py-8 text-slate-400 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-md bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-white text-xs">
+                    <i class="fa-solid fa-gamepad"></i>
+                </div>
+                <span class="font-heading font-extrabold text-sm text-white">GameMirror</span>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-5 text-slate-400 text-xs">
+                <a href="#science" class="hover:text-white transition-colors">Наука и жанры</a>
+                <a href="#myths" class="hover:text-white transition-colors">Мифы</a>
+                <a href="#scenarios" class="hover:text-white transition-colors">Тренажёр</a>
+                <a href="#quiz" class="hover:text-white transition-colors">Тест</a>
+                <a href="#demo" class="hover:text-white transition-colors">Дневник</a>
+                <a href="#guides" class="hover:text-white transition-colors">Гайды</a><a href="#blog" class="hover:text-white transition-colors">Блог</a><a href="#feedback" class="hover:text-white transition-colors">Отзывы</a><a href="#cabinet" class="hover:text-white transition-colors">Кабинет</a>
+            </div>
+
+            <div class="text-slate-500 text-[11px]">
+                © 2026 GameMirror Project. Просветительский ресурс.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIcon = document.getElementById('menuIcon');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                    menuIcon.className = mobileMenu.classList.contains('hidden') 
+                        ? 'fa-solid fa-bars text-xl' 
+                        : 'fa-solid fa-xmark text-xl';
+                });
+
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        menuIcon.className = 'fa-solid fa-bars text-xl';
+                    });
+                });
+            }
+
+            // 2. Toast Notification Helper
+            function showToast(message, title = "Успешно!") {
+                const toast = document.getElementById('toastNotification');
+                const toastMsg = document.getElementById('toastMessage');
+                const toastTitle = document.getElementById('toastTitle');
+                if (toast && toastMsg) {
+                    toastTitle.textContent = title;
+                    toastMsg.textContent = message;
+                    toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+                    toast.classList.add('translate-y-0', 'opacity-100');
+
+                    setTimeout(() => {
+                        toast.classList.remove('translate-y-0', 'opacity-100');
+                        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                    }, 3800);
+                }
+            }
+
+            // 3. Scroll To Top Button
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 450) {
+                    scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+                    scrollTopBtn.classList.add('opacity-100');
+                } else {
+                    scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+                    scrollTopBtn.classList.remove('opacity-100');
+                }
+            });
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 4. Anti-Tilt SOS Modal Logic
+            const sosModal = document.getElementById('sosModal');
+            const openSosBtn = document.getElementById('openSosBtn');
+            const mobileSosBtn = document.getElementById('mobileSosBtn');
+            const closeSosModal = document.getElementById('closeSosModal');
+            const breathText = document.getElementById('breathText');
+            let breathInterval;
+
+            function openSos() {
+                sosModal.classList.remove('hidden');
+                sosModal.classList.add('flex');
+                let inhale = true;
+                breathText.textContent = "Вдох (4 сек)...";
+                breathInterval = setInterval(() => {
+                    inhale = !inhale;
+                    breathText.textContent = inhale ? "Вдох (4 сек)..." : "Выдох (4 сек)...";
+                }, 4000);
+            }
+
+            function closeSos() {
+                sosModal.classList.add('hidden');
+                sosModal.classList.remove('flex');
+                clearInterval(breathInterval);
+            }
+
+            if (openSosBtn) openSosBtn.addEventListener('click', openSos);
+            if (mobileSosBtn) mobileSosBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                openSos();
+            });
+            if (closeSosModal) closeSosModal.addEventListener('click', closeSos);
+            sosModal.addEventListener('click', (e) => {
+                if (e.target === sosModal) closeSos();
+            });
+
+            document.getElementById('sosDrinkWaterBtn').addEventListener('click', () => {
+                closeSos();
+                showToast("Отличный шаг! Вода помогает снизить уровень кортизола.", "Дзен восстановлен");
+            });
+
+            document.getElementById('sosCloseBreakBtn').addEventListener('click', () => {
+                closeSos();
+                showToast("Мудрое решение. Отдохни 20 минут от экрана!", "Пауза активирована");
+            });
+
+            // 5. Hero Widget Switching (6 Games)
+            const heroGameData = {
+                dota: {
+                    title: "Dota 2",
+                    res: "lose",
+                    before: 6,
+                    after: 4,
+                    time: "2 часа каток",
+                    stat1: "+15% (при победе)",
+                    bar1: "65%",
+                    stat2: "+40% (высокий)",
+                    bar2: "85%",
+                    rec: "«Победы дарят всплеск статуса, но поражения провоцируют тильт. Держи сессию до 2-3 игр.»"
+                },
+                cs2: {
+                    title: "Counter-Strike 2",
+                    res: "win",
+                    before: 6,
+                    after: 8,
+                    time: "1.5 часа премьера",
+                    stat1: "+30% (клатчи и аим)",
+                    bar1: "78%",
+                    stat2: "+35% (высокий)",
+                    bar2: "75%",
+                    rec: "«Высокая концентрация и адреналин. Если чувствуешь дрожь в руках от напряжения — сделай перерыв.»"
+                },
+                souls: {
+                    title: "Elden Ring",
+                    res: "hard",
+                    before: 5,
+                    after: 9,
+                    time: "1.5 часа боссфайтов",
+                    stat1: "+45% (преодоление)",
+                    bar1: "90%",
+                    stat2: "+25% (средний)",
+                    bar2: "60%",
+                    rec: "«Победа после долгих попыток дает сильный подъем уверенности в собственных силах.»"
+                },
+                stardew: {
+                    title: "Stardew Valley",
+                    res: "chill",
+                    before: 4,
+                    after: 7,
+                    time: "1 час релакса",
+                    stat1: "+35% (умиротворение)",
+                    bar1: "80%",
+                    stat2: "-30% (низкий)",
+                    bar2: "15%",
+                    rec: "«Уютный гейминг эффективно снижает тревожность и восстанавливает ресурс.»"
+                },
+                cyberpunk: {
+                    title: "Cyberpunk 2077",
+                    res: "win",
+                    before: 5,
+                    after: 7,
+                    time: "3 часа сюжета",
+                    stat1: "+25% (погружение)",
+                    bar1: "70%",
+                    stat2: "+10% (минимальный)",
+                    bar2: "30%",
+                    rec: "«Сюжетные игры дают эмоциональную разрядку с минимальным риском раздражения.»"
+                },
+                minecraft: {
+                    title: "Minecraft",
+                    res: "chill",
+                    before: 5,
+                    after: 8,
+                    time: "2 часа стройки",
+                    stat1: "+32% (креативность)",
+                    bar1: "76%",
+                    stat2: "-20% (низкий)",
+                    bar2: "20%",
+                    rec: "«Созидание и строительство в песочницах дают чувство контроля и спокойствия.»"
+                }
+            };
+
+            let currentHeroKey = 'dota';
+            const heroBtns = document.querySelectorAll('.hero-btn');
+            heroBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    heroBtns.forEach(b => {
+                        b.classList.remove('active', 'border-brand-accent', 'bg-purple-500/20');
+                        b.classList.add('border-white/5');
+                    });
+                    btn.classList.add('active', 'border-brand-accent', 'bg-purple-500/20');
+                    btn.classList.remove('border-white/5');
+
+                    currentHeroKey = btn.getAttribute('data-game');
+                    const data = heroGameData[currentHeroKey];
+
+                    if (data) {
+                        document.getElementById('heroResultTime').textContent = data.time;
+                        document.getElementById('heroStat1').textContent = data.stat1;
+                        document.getElementById('heroBar1').style.width = data.bar1;
+                        document.getElementById('heroStat2').textContent = data.stat2;
+                        document.getElementById('heroBar2').style.width = data.bar2;
+                        document.getElementById('heroRecommendation').textContent = data.rec;
+                    }
+                });
+            });
+
+            document.getElementById('loadPresetToSimBtn').addEventListener('click', () => {
+                const data = heroGameData[currentHeroKey];
+                if (data) {
+                    document.getElementById('simGameTitle').value = data.title;
+                    document.getElementById('simSessionResult').value = data.res;
+                    document.getElementById('sliderBefore').value = data.before;
+                    document.getElementById('valBefore').textContent = `${data.before} / 10`;
+                    document.getElementById('sliderAfter').value = data.after;
+                    document.getElementById('valAfter').textContent = `${data.after} / 10`;
+                    document.getElementById('demo').scrollIntoView({ behavior: 'smooth' });
+                    showToast(`Игра «${data.title}» загружена в дневник!`);
+                }
+            });
+
+            // 6. Science Tabs Switching
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const target = btn.getAttribute('data-tab');
+                    document.querySelectorAll('.science-tab-content').forEach(panel => {
+                        panel.classList.add('hidden');
+                    });
+                    document.getElementById(`tab-${target}`).classList.remove('hidden');
+                });
+            });
+
+            // 7. Myth Buster Interactive Cards
+            document.querySelectorAll('.myth-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const ans = card.querySelector('.myth-answer');
+                    const label = card.querySelector('.myth-toggle-label');
+                    const isHidden = ans.classList.contains('hidden');
+                    if (isHidden) {
+                        ans.classList.remove('hidden');
+                        card.classList.add('border-emerald-500/40');
+                        label.innerHTML = '<i class="fa-solid fa-check mr-1 text-emerald-400"></i> Проверено';
+                    } else {
+                        ans.classList.add('hidden');
+                        card.classList.remove('border-emerald-500/40');
+                        label.innerHTML = '<i class="fa-solid fa-rotate mr-1"></i> Нажми для проверки';
+                    }
+                });
+            });
+
+            // 8. Interactive Situation Trainer
+            const scenariosData = {
+                tilt: {
+                    prompt: "Ты проиграл 4 рейтинговых матча подряд. На часах 01:30 ночи, руки напряжены, в голове крутится мысль: «Я ужасно играю, нужно срочно отыграться, иначе я лузер». Как поступишь?",
+                    choices: [
+                        {
+                            label: "🔥 Запустить 5-ю катку любой ценой, пока не выиграю",
+                            type: "bad",
+                            badge: "Ловушка тильта",
+                            delta: "-2 к самооценке",
+                            feedback: "На фоне недосыпа и стресса реакция и концентрация падают. Вероятность 5-го поражения высока, а самооценка связывается с «отыгрышем». Вы пытаетесь лечить усталость новой дозой стресса."
+                        },
+                        {
+                            label: "🛑 Закрыть игру, выпить воды и лечь спать с мыслью «сегодня не мой день»",
+                            type: "good",
+                            badge: "Здоровая саморегуляция",
+                            delta: "+2 к устойчивости",
+                            feedback: "Отличный выбор! Вы вовремя отследили истощение префронтальной коры мозга и защитили свой завтрашний день и уверенность в себе от лишнего удара."
+                        },
+                        {
+                            label: "😔 Удалиться из друзей и написать себе, что ты бездарность",
+                            type: "bad",
+                            badge: "Когнитивное искажение (сверхобобщение)",
+                            delta: "-3 к самооценке",
+                            feedback: "Неудачная серия матчей превращается в глобальный вывод о вашей личности. Важно отделять конкретные ошибки в игре от своей ценности как человека."
+                        }
+                    ]
+                },
+                toxic: {
+                    prompt: "В голосовом чате союзник начинает кричать и обвинять тебя в поражении команды, переходя на оскорбления.",
+                    choices: [
+                        {
+                            label: "🤬 Начать орать в ответ и доказывать свою правоту весь матч",
+                            type: "bad",
+                            badge: "Потеря энергии",
+                            delta: "-2 к настроению",
+                            feedback: "Спор с токсичным игроком забирает фокус внимания и повышает уровень кортизола. Даже если вы «перекричите» оппонента, после игры останется неприятный осадок."
+                        },
+                        {
+                            label: "🔇 Молча кинуть игрока в mute и продолжить играть в своём темпе",
+                            type: "good",
+                            badge: "Защита личных границ",
+                            delta: "+2 к спокойствию",
+                            feedback: "Лучшая стратегия! Вы не обязаны принимать чужую агрессию на свой счёт. Функция mute создана именно для сохранения психологической безопасности."
+                        },
+                        {
+                            label: "🤐 Зажаться, поверить словам агрессора и бояться нажимать кнопки",
+                            type: "bad",
+                            badge: "Принятие чужой проекции",
+                            delta: "-2 к уверенности",
+                            feedback: "Токсичность в чате почти всегда говорит об эмоциональной незрелости кричащего, а не о вашем реальном потенциале."
+                        }
+                    ]
+                },
+                guilt: {
+                    prompt: "В выходной день ты провёл в любимой RPG 4 часа подряд и вдруг поймал себя на сильном чувстве вины: «Я бездельник, потратил время впустую».",
+                    choices: [
+                        {
+                            label: "🔎 Честно проверить: выполнены ли важные дела и отдохнула ли голова",
+                            type: "good",
+                            badge: "Осознанная рефлексия",
+                            delta: "+2 к гармонии",
+                            feedback: "Если базовые задачи закрыты, качественный отдых в игре — не «трата времени», а законное восстановление ресурса. Чувство вины часто навязано культурой токсичной продуктивности."
+                        },
+                        {
+                            label: "📱 Закрыть игру и ещё 3 часа листать ленту соцсетей в подавленном виде",
+                            type: "bad",
+                            badge: "Замена отдыха прокрастинацией",
+                            delta: "-2 к тонусу",
+                            feedback: "Бесцельный скроллинг не даёт ни удовольствия, ни отдыха, лишь усиливая ощущение потерянного дня."
+                        },
+                        {
+                            label: "📝 Записать в дневник, что понравилось в сессии, и переключиться на прогулку",
+                            type: "good",
+                            badge: "Здоровый переход",
+                            delta: "+3 к балансу",
+                            feedback: "Идеально! Вы присвоили позитивный опыт игры и мягко вернулись в физическую реальность."
+                        }
+                    ]
+                },
+                boss: {
+                    prompt: "Ты полтора часа изучал паттерны сложного босса, несколько раз был близок к победе и наконец одолел его!",
+                    choices: [
+                        {
+                            label: "🏆 Зафиксировать это чувство: «Я проявил терпение, разобрался и смог!»",
+                            type: "good",
+                            badge: "Присвоение компетентности",
+                            delta: "+3 к уверенности",
+                            feedback: "Именно так формируется здоровое чувство мастерства (competence): вы связываете успех со своим упорством и способностью учиться."
+                        },
+                        {
+                            label: "😒 Обесценить: «Да мне просто повезло, босс затупил, ничего особенного»",
+                            type: "bad",
+                            badge: "Синдром самозванца",
+                            delta: "0 к самооценке",
+                            feedback: "Привычка обесценивать победы лишает вас заслуженного топлива для уверенности. Учитесь замечать свой вклад!"
+                        }
+                    ]
+                }
+            };
+
+            function renderScenario(key) {
+                const data = scenariosData[key];
+                document.getElementById('scenPromptText').textContent = data.prompt;
+                const container = document.getElementById('scenChoicesContainer');
+                const fbBox = document.getElementById('scenFeedbackBox');
+                fbBox.classList.add('hidden');
+
+                container.innerHTML = data.choices.map((c, idx) => `
+                    <button type="button" data-idx="${idx}" class="scen-choice-btn w-full p-3.5 rounded-xl glass-panel border border-white/10 hover:border-brand-accent text-left text-xs sm:text-sm text-slate-200 transition-all cursor-pointer">
+                        ${c.label}
+                    </button>
+                `).join('');
+
+                container.querySelectorAll('.scen-choice-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        container.querySelectorAll('.scen-choice-btn').forEach(b => b.classList.remove('pill-btn', 'active'));
+                        btn.classList.add('pill-btn', 'active');
+                        const choice = data.choices[parseInt(btn.getAttribute('data-idx'))];
+
+                        fbBox.classList.remove('hidden', 'bg-emerald-950/40', 'border-emerald-500/40', 'bg-rose-950/40', 'border-rose-500/40');
+                        const badgeEl = document.getElementById('scenFeedbackBadge');
+                        const deltaEl = document.getElementById('scenSelfEsteemDelta');
+
+                        if (choice.type === 'good') {
+                            fbBox.classList.add('bg-emerald-950/40', 'border-emerald-500/40');
+                            badgeEl.className = "text-xs font-extrabold uppercase tracking-wider text-emerald-400";
+                            deltaEl.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300";
+                        } else {
+                            fbBox.classList.add('bg-rose-950/40', 'border-rose-500/40');
+                            badgeEl.className = "text-xs font-extrabold uppercase tracking-wider text-rose-400";
+                            deltaEl.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300";
+                        }
+
+                        badgeEl.textContent = choice.badge;
+                        deltaEl.textContent = choice.delta;
+                        document.getElementById('scenFeedbackText').textContent = choice.feedback;
+                    });
+                });
+            }
+
+            document.querySelectorAll('.scen-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.scen-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    renderScenario(tab.getAttribute('data-scen'));
+                });
+            });
+            renderScenario('tilt');
+
+            // 9. Expanded 10-Question Reflection Test
+            const reflectionQuestions = [
+                {
+                    q: "1. Зачем ты чаще всего запускаешь игры вечером?",
+                    opts: [
+                        { text: "🎮 Насладиться сюжетом, атмосферой или общением", type: "zen" },
+                        { text: "🏆 Доказать себе и другим, что я лучший", type: "rage" },
+                        { text: "🌫️ Заглушить тревогу и сбежать от реальных задач", type: "sad" }
+                    ]
+                },
+                {
+                    q: "2. Что происходит после 2–3 поражений подряд?",
+                    opts: [
+                        { text: "🍵 Закрываю игру и переключаюсь на отдых или чай", type: "zen" },
+                        { text: "🔥 Жму «Найти игру» на злости, пока не отыграюсь", type: "rage" },
+                        { text: "😔 Думаю, что я ни на что не годен в жизни", type: "sad" }
+                    ]
+                },
+                {
+                    q: "3. Как победа в сложном матче влияет на твою самооценку?",
+                    opts: [
+                        { text: "✨ Чувствую спокойную гордость за свой прогресс", type: "zen" },
+                        { text: "⚡ Эйфория на 10 минут, но сразу нужно подтверждать статус", type: "rage" },
+                        { text: "🤔 Считаю, что мне просто повезло с командой", type: "sad" }
+                    ]
+                },
+                {
+                    q: "4. Как ты реагируешь на критику или токсичность в игровом чате?",
+                    opts: [
+                        { text: "🔇 Ставлю mute и не принимаю на личный счёт", type: "zen" },
+                        { text: "🤬 Вступаю в жёсткий спор, чтобы защитить эго", type: "rage" },
+                        { text: "😞 Долго прокручиваю слова в голове после игры", type: "sad" }
+                    ]
+                },
+                {
+                    q: "5. Насколько твоё настроение на следующий день зависит от вчерашнего счёта/ранга?",
+                    opts: [
+                        { text: "🌤️ Почти не зависит — игра остаётся в игре", type: "zen" },
+                        { text: "📈 Сильно зависит: апнул ранг — король, слил — злой", type: "rage" },
+                        { text: "🌧️ После неудач чувствую фоновую подавленность", type: "sad" }
+                    ]
+                },
+                {
+                    q: "6. Как обстоят дела со сном, учёбой/работой и живым общением?",
+                    opts: [
+                        { text: "⚖️ Игры вписаны в график без ущерба важным делам", type: "zen" },
+                        { text: "⏰ Иногда жертвую сном ради «ещё одной победной»", type: "rage" },
+                        { text: "📉 Часто откладываю реальные дела ради игр, а потом виню себя", type: "sad" }
+                    ]
+                },
+                {
+                    q: "7. Что ты чувствуешь, глядя на игроков с более высоким рангом или редкими скинами?",
+                    opts: [
+                        { text: "👀 Интерес: могу подсмотреть фишки для своего роста", type: "zen" },
+                        { text: "😤 Раздражение и желание срочно их обогнать", type: "rage" },
+                        { text: "🥀 Ощущение собственной неполноценности", type: "sad" }
+                    ]
+                },
+                {
+                    q: "8. Умеешь ли ты получать удовольствие от игры без рейтинга и статистики?",
+                    opts: [
+                        { text: "🌿 Да, люблю сюжетные, кооперативные или уютные игры", type: "zen" },
+                        { text: "📊 Без рейтинга и соперничества мне быстро становится скучно", type: "rage" },
+                        { text: "🎭 Играю в одиночные игры, чтобы никто не оценивал мой скилл", type: "sad" }
+                    ]
+                },
+                {
+                    q: "9. Если в реальной жизни случилась неудача, что ты делаешь?",
+                    opts: [
+                        { text: "🧩 Решаю задачу или отдыхаю в игре 1 час для перезагрузки", type: "zen" },
+                        { text: "⚔️ Иду «разносить» в онлайн-матчах, чтобы вернуть чувство силы", type: "rage" },
+                        { text: "🕳️ Прячусь в играх на весь вечер, чтобы не думать о проблеме", type: "sad" }
+                    ]
+                },
+                {
+                    q: "10. С какой мыслью ты чаще всего выключаешь компьютер или консоль?",
+                    opts: [
+                        { text: "😊 «Было круто, теперь пора отдохнуть или заняться делами»", type: "zen" },
+                        { text: "💢 «Завтра точно верну свой рейтинг»", type: "rage" },
+                        { text: "😶 «Опять время пролетело, а сил не прибавилось»", type: "sad" }
+                    ]
+                }
+            ];
+
+            const quizContainer = document.getElementById('fullQuizQuestions');
+            const quizAnswers = {};
+
+            reflectionQuestions.forEach((item, index) => {
+                const qNum = index + 1;
+                const block = document.createElement('div');
+                block.className = "space-y-2 p-4 rounded-2xl bg-black/35 border border-white/5";
+                block.innerHTML = `
+                    <p class="text-xs sm:text-sm font-bold text-white">${item.q}</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2" data-quiz-q="${qNum}">
+                        ${item.opts.map(opt => `
+                            <button type="button" data-val="${opt.type}" class="quiz-opt p-3 rounded-xl glass-panel border border-white/10 text-left text-xs text-slate-300 hover:border-brand-accent transition-all cursor-pointer">
+                                ${opt.text}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+                quizContainer.appendChild(block);
+            });
+
+            function updateQuizProgress() {
+                const answered = Object.keys(quizAnswers).length;
+                const pct = Math.round((answered / reflectionQuestions.length) * 100);
+                document.getElementById('quizProgressCount').textContent = `${answered} / ${reflectionQuestions.length}`;
+                document.getElementById('quizProgressPercent').textContent = `${pct}%`;
+                document.getElementById('quizProgressBar').style.width = `${pct}%`;
+            }
+
+            document.querySelectorAll('.quiz-opt').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const parent = btn.closest('[data-quiz-q]');
+                    const qNum = parent.getAttribute('data-quiz-q');
+                    parent.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('pill-btn', 'active'));
+                    btn.classList.add('pill-btn', 'active');
+                    quizAnswers[qNum] = btn.getAttribute('data-val');
+                    updateQuizProgress();
+                });
+            });
+
+            document.getElementById('resetQuizBtn').addEventListener('click', () => {
+                Object.keys(quizAnswers).forEach(k => delete quizAnswers[k]);
+                document.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('pill-btn', 'active'));
+                document.getElementById('quizResultBox').classList.add('hidden');
+                updateQuizProgress();
+            });
+
+            document.getElementById('calcQuizBtn').addEventListener('click', () => {
+                if (Object.keys(quizAnswers).length < reflectionQuestions.length) {
+                    showToast(`Ответьте на все 10 вопросов (сейчас ${Object.keys(quizAnswers).length} из 10)!`, "Почти готово");
+                    return;
+                }
+                const counts = { rage: 0, sad: 0, zen: 0 };
+                Object.values(quizAnswers).forEach(v => counts[v]++);
+
+                let title = "";
+                let desc = "";
+                let experiment = "";
+
+                if (counts.zen >= counts.rage && counts.zen >= counts.sad) {
+                    title = "🌿 Осознанный Стратег (Здоровый баланс)";
+                    desc = "Вы умеете разделять игровой результат и собственную ценность. Игры служат для вас источником удовольствия, отдыха и здорового чувства мастерства, не разрушая опоры в реальной жизни.";
+                    experiment = "Попробуйте в течение 7 дней записывать в дневник ниже, какие именно игровые механики (сюжет, кооператив, сложные задачи) дают вам наибольший прилив энергии, чтобы использовать этот ресурс осознанно.";
+                } else if (counts.rage >= counts.sad) {
+                    title = "🔥 Азартный Гладиатор (Риск условной самооценки)";
+                    desc = "Ваша самооценка сильно реагирует на рейтинг, победы и статус. Всплески дофамина при победах сменяются резким тильтом при поражениях, из-за чего бывает трудно вовремя остановиться.";
+                    experiment = "Эксперимент на 7 дней: введите жёсткое правило «стоп после 2 поражений подряд» и 3 дня подряд сыграйте без просмотра статистики/ранга, фокусируясь только на одном конкретном навыке.";
+                } else {
+                    title = "🌊 Эмпатичный Искатель (Риск избегающего эскапизма)";
+                    desc = "Вы склонны глубоко переживать неудачи, винить себя или использовать игры как убежище от тревоги и усталости. Из-за этого после долгих сессий может возникать чувство вины.";
+                    experiment = "Эксперимент на 7 дней: перед запуском игры задавайте себе вопрос «Что я сейчас чувствую и чего хочу на самом деле?». Если ответ «я просто устал» — выберите 45 минут спокойной игры с таймером и полноценный сон.";
+                }
+
+                document.getElementById('quizArchetypeTitle').textContent = title;
+                document.getElementById('quizArchetypeDesc').textContent = desc;
+                document.getElementById('quizWeeklyExperiment').textContent = experiment;
+                const resBox = document.getElementById('quizResultBox');
+                resBox.classList.remove('hidden');
+                resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+
+            // 10. Diary Simulator Logic + Reflection Fields + Downloadable Template + History
+            const sliderBefore = document.getElementById('sliderBefore');
+            const sliderAfter = document.getElementById('sliderAfter');
+            const valBefore = document.getElementById('valBefore');
+            const valAfter = document.getElementById('valAfter');
+            const selectedTags = new Set();
+            const sessionHistory = (()=>{try{return JSON.parse(localStorage.getItem('gm_diary'))||[]}catch(e){return[]}})();
+
+            sliderBefore.addEventListener('input', (e) => {
+                valBefore.textContent = `${e.target.value} / 10`;
+            });
+
+            sliderAfter.addEventListener('input', (e) => {
+                valAfter.textContent = `${e.target.value} / 10`;
+            });
+
+            document.querySelectorAll('.emotion-tag').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tag = btn.getAttribute('data-tag');
+                    if (selectedTags.has(tag)) {
+                        selectedTags.delete(tag);
+                        btn.classList.remove('pill-btn', 'active');
+                    } else {
+                        selectedTags.add(tag);
+                        btn.classList.add('pill-btn', 'active');
+                    }
+                });
+            });
+
+            document.querySelectorAll('.quick-fill-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.getElementById('simGameTitle').value = btn.getAttribute('data-title');
+                    document.getElementById('simSessionResult').value = btn.getAttribute('data-res');
+                    document.getElementById('simWhatGave').value = btn.getAttribute('data-gave');
+                    document.getElementById('simDisplaced').value = btn.getAttribute('data-displaced');
+                    const bVal = btn.getAttribute('data-before');
+                    const aVal = btn.getAttribute('data-after');
+                    sliderBefore.value = bVal;
+                    valBefore.textContent = `${bVal} / 10`;
+                    sliderAfter.value = aVal;
+                    valAfter.textContent = `${aVal} / 10`;
+                    document.getElementById('simNotes').value = btn.getAttribute('data-note');
+
+                    selectedTags.clear();
+                    const presetTags = btn.getAttribute('data-tags').split(',');
+                    document.querySelectorAll('.emotion-tag').forEach(tBtn => {
+                        const tName = tBtn.getAttribute('data-tag');
+                        if (presetTags.includes(tName)) {
+                            selectedTags.add(tName);
+                            tBtn.classList.add('pill-btn', 'active');
+                        } else {
+                            tBtn.classList.remove('pill-btn', 'active');
+                        }
+                    });
+
+                    showToast("Шаблон загружен! Нажми «Проанализировать и сохранить».");
+                });
+            });
+
+            // Downloadable TXT Diary Template
+            document.getElementById('downloadTemplateBtn').addEventListener('click', () => {
+                const templateContent = `====================================================
+GAMEMIRROR — ШАБЛОН ДНЕВНИКА ИГРОВЫХ НАБЛЮДЕНИЙ
+(Заполняется за 2 минуты после игровой сессии)
+====================================================
+
+Дата: ____.____.2026
+Игра и жанр: _______________________________________
+Длительность сессии: _______________________________
+
+1. САМООЦЕНКА И ТОНУС ДО ИГРЫ (от 1 до 10): ____ / 10
+2. САМООЦЕНКА И ТОНУС ПОСЛЕ ИГРЫ (от 1 до 10): ____ / 10
+
+3. ЧТО ДАЛА ЭТА СЕССИЯ? (отметьте нужное):
+[ ] Чувство мастерства и прогресса
+[ ] Снятие стресса и отдых
+[ ] Общение и поддержку команды
+[ ] Адреналин и азарт
+[ ] Попытку убежать от тревоги / скуки
+
+4. НЕ ВЫТЕСНИЛА ЛИ ИГРА ЧТО-ТО ВАЖНОЕ?
+[ ] Нет, всё в балансе
+[ ] Сон
+[ ] Учёбу / работу
+[ ] Живое общение / спорт
+
+5. ОДНА МЫСЛЬ О СЕБЕ ПОСЛЕ СЕССИИ:
+____________________________________________________
+____________________________________________________
+`;
+                const blob = new Blob([templateContent], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'GameMirror_Diary_Template.txt';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast("Шаблон дневника сохранён на ваше устройство!");
+            });
+
+            document.getElementById('resetSimBtn').addEventListener('click', () => {
+                document.getElementById('diarySimulatorForm').reset();
+                valBefore.textContent = "5 / 10";
+                valAfter.textContent = "5 / 10";
+                selectedTags.clear();
+                document.querySelectorAll('.emotion-tag').forEach(b => b.classList.remove('pill-btn', 'active'));
+                document.getElementById('simAnalysisOutput').classList.add('hidden');
+            });
+
+            function renderHistory() {
+                const listEl = document.getElementById('sessionHistoryList');
+                const countEl = document.getElementById('historyCount');
+                const clearBtn = document.getElementById('clearHistoryBtn');
+
+                countEl.textContent = sessionHistory.length;
+                try{localStorage.setItem('gm_diary',JSON.stringify(sessionHistory))}catch(e){}
+                if (sessionHistory.length === 0) {
+                    clearBtn.classList.add('hidden');
+                    listEl.innerHTML = '<p class="italic text-slate-500">Пока нет сохранённых сессий. Заполни форму выше, чтобы добавить первую запись!</p>';
+                    return;
+                }
+
+                clearBtn.classList.remove('hidden');
+                listEl.innerHTML = sessionHistory.map(item => {
+                    const deltaColor = item.delta > 0 ? 'text-emerald-400' : (item.delta < 0 ? 'text-rose-400' : 'text-slate-300');
+                    const deltaSign = item.delta > 0 ? `+${item.delta}` : item.delta;
+                    return `
+                        <div class="p-3.5 rounded-xl bg-black/50 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="font-bold text-white text-xs sm:text-sm">${item.game} <span class="text-[10px] font-normal text-slate-400 ml-1">(${item.time} • Дала: ${item.gave})</span></div>
+                                ${item.note ? `<div class="text-[11px] text-slate-400 mt-0.5">«${item.note}»</div>` : ''}
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="text-[11px] text-slate-400">${item.before}/10 → ${item.after}/10</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-white/5 font-extrabold text-xs ${deltaColor}">${deltaSign} бал.</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            renderHistory();
+            document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+                sessionHistory.length = 0;
+                renderHistory();
+                showToast("История записей очищена.");
+            });
+
+            let lastReportText = "";
+            const diaryForm = document.getElementById('diarySimulatorForm');
+            diaryForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const gameTitle = document.getElementById('simGameTitle').value.trim() || "Видеоигра";
+                const whatGave = document.getElementById('simWhatGave').value;
+                const displaced = document.getElementById('simDisplaced').value;
+                const scoreBefore = parseInt(sliderBefore.value);
+                const scoreAfter = parseInt(sliderAfter.value);
+                const noteText = document.getElementById('simNotes').value.trim();
+                const delta = scoreAfter - scoreBefore;
+
+                const outputBox = document.getElementById('simAnalysisOutput');
+                outputBox.classList.remove('hidden');
+
+                document.getElementById('outGameName').textContent = gameTitle;
+
+                const outTagsRow = document.getElementById('outTagsRow');
+                const badges = [];
+                badges.push(`<span class="px-2.5 py-0.5 rounded-md bg-indigo-500/20 border border-indigo-500/30 text-[11px] text-indigo-200">Дала: ${whatGave}</span>`);
+                if (displaced !== "Ничего не вытеснила") {
+                    badges.push(`<span class="px-2.5 py-0.5 rounded-md bg-amber-500/20 border border-amber-500/30 text-[11px] text-amber-200">⚠️ Вытеснила: ${displaced}</span>`);
+                }
+                Array.from(selectedTags).forEach(t => {
+                    badges.push(`<span class="px-2.5 py-0.5 rounded-md bg-purple-500/20 border border-purple-500/30 text-[11px] text-purple-200">#${t}</span>`);
+                });
+                outTagsRow.classList.remove('hidden');
+                outTagsRow.innerHTML = badges.join('');
+
+                const badge = document.getElementById('outDeltaBadge');
+                if (delta > 0) {
+                    badge.textContent = `Самооценка: +${delta} бал. 🚀`;
+                    badge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30";
+                } else if (delta < 0) {
+                    badge.textContent = `Самооценка: ${delta} бал. ⚠️`;
+                    badge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500/20 text-rose-400 border border-rose-500/30";
+                } else {
+                    badge.textContent = `Без изменений (0) ⚖️`;
+                    badge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-slate-500/20 text-slate-300 border border-slate-500/30";
+                }
+
+                let summary = "";
+                let advice = "";
+
+                if (delta > 2) {
+                    summary = `Сессия в «${gameTitle}» дала мощный эмоциональный подъем («${whatGave}») и укрепила чувство компетентности.`;
+                    advice = displaced === "Ничего не вытеснила" 
+                        ? "Отличный баланс! Перенесите этот заряд уверенности в реальные задачи."
+                        : `Позитив от игры высокий, но обратите внимание: игра затронула «${displaced}». Постарайтесь защитить эту сферу завтра.`;
+                } else if (delta >= 0 && delta <= 2) {
+                    summary = `Игровой процесс прошёл сбалансированно («${whatGave}»). Эмоциональный фон сохранился стабильным.`;
+                    advice = displaced === "Ничего не вытеснила"
+                        ? "Хороший пример здорового отдыха без перегрузки нервной системы."
+                        : `Следите за таймингом, чтобы игра не вытесняла «${displaced}».`;
+                } else if (delta < 0 && delta >= -2) {
+                    summary = `Наблюдается лёгкое снижение тонуса и уверенности после сессии.`;
+                    advice = "Сделайте паузу, выпейте воды и напомните себе: игровой результат не определяет вашу ценность.";
+                } else {
+                    summary = `Зафиксирован сильный спад самооценки и выраженный тильт.`;
+                    advice = "Срочно переключите внимание! Нажмите кнопку «Анти-Тильт SOS» сверху и не пытайтесь «отыграться» прямо сейчас.";
+                }
+
+                document.getElementById('outPsychSummary').textContent = summary;
+                document.getElementById('outPsychAdvice').textContent = advice;
+
+                lastReportText = `GameMirror Отчет: ${gameTitle} | Самооценка: ${scoreBefore}/10 -> ${scoreAfter}/10 (${delta >= 0 ? '+' + delta : delta}) | Дала: ${whatGave}. Вывод: ${summary}`;
+
+                const now = new Date();
+                const timeStr = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+                sessionHistory.unshift({
+                    game: gameTitle,
+                    gave: whatGave,
+                    before: scoreBefore,
+                    after: scoreAfter,
+                    delta: delta,
+                    note: noteText,
+                    time: timeStr
+                });
+                renderHistory();
+
+                const svgChart = document.getElementById('svgTrendChart');
+                const yBefore = 90 - (scoreBefore * 7);
+                const yAfter = 90 - (scoreAfter * 7);
+                const color = delta >= 0 ? '#10B981' : '#F43F5E';
+
+                svgChart.innerHTML = `
+                    <line x1="20" y1="20" x2="180" y2="20" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3,3"/>
+                    <line x1="20" y1="55" x2="180" y2="55" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3,3"/>
+                    <line x1="20" y1="90" x2="180" y2="90" stroke="rgba(255,255,255,0.05)" opacity="0.3"/>
+                    <line x1="40" y1="${yBefore}" x2="160" y2="${yAfter}" stroke="${color}" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="40" cy="${yBefore}" r="6" fill="#A855F7" />
+                    <text x="40" y="${yBefore - 10}" fill="#A855F7" font-size="10" font-weight="bold" text-anchor="middle">${scoreBefore}</text>
+                    <circle cx="160" cy="${yAfter}" r="6" fill="${color}" />
+                    <text x="160" y="${yAfter - 10}" fill="${color}" font-size="10" font-weight="bold" text-anchor="middle">${scoreAfter}</text>
+                `;
+
+                outputBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+
+            document.getElementById('copyReportBtn').addEventListener('click', () => {
+                if (lastReportText) {
+                    navigator.clipboard.writeText(lastReportText).then(() => {
+                        showToast("Отчет скопирован в буфер обмена!");
+                    });
+                }
+            });
+
+            // 11. Interactive Self-Esteem Pillars Radar (SVG)
+            const pGame = document.getElementById('pillarGame');
+            const pWork = document.getElementById('pillarWork');
+            const pSocial = document.getElementById('pillarSocial');
+            const pBody = document.getElementById('pillarBody');
+
+            function updatePillarsRadar() {
+                const g = parseInt(pGame.value);
+                const w = parseInt(pWork.value);
+                const s = parseInt(pSocial.value);
+                const b = parseInt(pBody.value);
+
+                document.getElementById('pillarGameVal').textContent = `${g}%`;
+                document.getElementById('pillarWorkVal').textContent = `${w}%`;
+                document.getElementById('pillarSocialVal').textContent = `${s}%`;
+                document.getElementById('pillarBodyVal').textContent = `${b}%`;
+
+                const cx = 110, cy = 110, maxR = 75;
+                // 4 axes: Top (Game), Right (Work), Bottom (Social), Left (Body)
+                const p1 = `${cx},${cy - (g / 100) * maxR}`;
+                const p2 = `${cx + (w / 100) * maxR},${cy}`;
+                const p3 = `${cx},${cy + (s / 100) * maxR}`;
+                const p4 = `${cx - (b / 100) * maxR},${cy}`;
+
+                const radarSvg = document.getElementById('pillarsRadarSvg');
+                radarSvg.innerHTML = `
+                    <polygon points="${cx},${cy - maxR} ${cx + maxR},${cy} ${cx},${cy + maxR} ${cx - maxR},${cy}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+                    <polygon points="${cx},${cy - maxR*0.5} ${cx + maxR*0.5},${cy} ${cx},${cy + maxR*0.5} ${cx - maxR*0.5},${cy}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,3"/>
+                    <line x1="${cx}" y1="${cy - maxR}" x2="${cx}" y2="${cy + maxR}" stroke="rgba(255,255,255,0.1)"/>
+                    <line x1="${cx - maxR}" y1="${cy}" x2="${cx + maxR}" y2="${cy}" stroke="rgba(255,255,255,0.1)"/>
+                    <polygon points="${p1} ${p2} ${p3} ${p4}" fill="rgba(168, 85, 247, 0.32)" stroke="#A855F7" stroke-width="2.5"/>
+                    <circle cx="${cx}" cy="${cy - (g / 100) * maxR}" r="4" fill="#A855F7"/>
+                    <circle cx="${cx + (w / 100) * maxR}" cy="${cy}" r="4" fill="#10B981"/>
+                    <circle cx="${cx}" cy="${cy + (s / 100) * maxR}" r="4" fill="#06B6D4"/>
+                    <circle cx="${cx - (b / 100) * maxR}" cy="${cy}" r="4" fill="#F59E0B"/>
+                    <text x="${cx}" y="22" fill="#E2E8F0" font-size="10" font-weight="bold" text-anchor="middle">Игры</text>
+                    <text x="202" y="${cy + 3}" fill="#E2E8F0" font-size="10" font-weight="bold" text-anchor="middle">Дела</text>
+                    <text x="${cx}" y="206" fill="#E2E8F0" font-size="10" font-weight="bold" text-anchor="middle">Люди</text>
+                    <text x="18" y="${cy + 3}" fill="#E2E8F0" font-size="10" font-weight="bold" text-anchor="middle">Тело</text>
+                `;
+
+                const nonGameAvg = (w + s + b) / 3;
+                const verdictEl = document.getElementById('pillarsVerdict');
+                if (g > 80 && nonGameAvg < 40) {
+                    verdictEl.innerHTML = `<strong class="text-rose-400">Перекос на игровую опору:</strong> если в игре случится лузстрик, самооценка сильно просядет. Подтяните остальные 3 сферы!`;
+                } else if (nonGameAvg >= 55) {
+                    verdictEl.innerHTML = `<strong class="text-emerald-400">Устойчивый фундамент:</strong> у вас есть несколько независимых опор, поэтому поражения в играх не выбивают почву из-под ног.`;
+                } else {
+                    verdictEl.innerHTML = `<strong class="text-amber-300">Средний баланс:</strong> добавьте немного ресурса в тело или живое общение для большей устойчивости.`;
+                }
+            }
+
+            [pGame, pWork, pSocial, pBody].forEach(el => {
+                el.addEventListener('input', updatePillarsRadar);
+            });
+            updatePillarsRadar();
+
+            // 12. Healthy Habits Checklist Counter
+            const habitChecks = document.querySelectorAll('.habit-check');
+            const checklistBadge = document.getElementById('checklistScoreBadge');
+            habitChecks.forEach(chk => {
+                chk.addEventListener('change', () => {
+                    const checkedCount = document.querySelectorAll('.habit-check:checked').length;
+                    checklistBadge.textContent = `${checkedCount} / ${habitChecks.length}`;
+                    if (checkedCount === habitChecks.length) {
+                        showToast("Все 6 здоровых привычек соблюдены! Отличный результат.", "Идеальный баланс");
+                    }
+                });
+            });
+
+            // 13. FAQ Accordion Logic
+            document.querySelectorAll('.faq-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const content = btn.nextElementSibling;
+                    const icon = btn.querySelector('i');
+                    content.classList.toggle('hidden');
+                    icon.classList.toggle('rotate-180');
+                });
+            });
+
+            // 14. Platform Selector & Beta Signup Form
+            let selectedPlatform = "Web / PC";
+            document.querySelectorAll('.plat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.plat-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    selectedPlatform = btn.getAttribute('data-plat');
+                });
+            });
+
+            const subscribeForm = document.getElementById('subscribeForm');
+            if (subscribeForm) {
+                subscribeForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const emailInput = document.getElementById('subEmail');
+                    if (emailInput && emailInput.value.trim() !== '') {
+                        showToast(`Заявка для ${emailInput.value.trim()} (${selectedPlatform}) принята!`);
+                        emailInput.value = '';
+                    }
+                });
+            }
+
+        });
+    </script>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),L=(k)=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}},S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'});
+let tt;function toast(m,t='Готово'){const e=$('#toastNotification');$('#toastTitle').textContent=t;$('#toastMessage').textContent=m;e.classList.remove('translate-y-20','opacity-0');e.classList.add('translate-y-0','opacity-100');clearTimeout(tt);tt=setTimeout(()=>{e.classList.add('translate-y-20','opacity-0');e.classList.remove('translate-y-0','opacity-100')},3200)}
+const POSTS=[
+{id:'post-1',tag:'Тильт',min:3,title:'Правило двух поражений: почему оно работает',lead:'Две проигранные игры подряд — сигнал остановиться, а не повод отыгрываться.',body:['После двух поражений растёт усталость и падает внимание. Мозг ищет быстрый реванш, и решения становятся хуже. Третья игра чаще оказывается проигрышной не из-за навыка, а из-за состояния.','Пауза в 20 минут возвращает ясность. Выпейте воды, пройдитесь, посмотрите вдаль. Если вернулись и злость не ушла, закончите на сегодня.','Запишите в дневнике, как менялась самооценка после каждой игры. Через неделю вы увидите свой «порог» собственными цифрами.'],cta:'Попробуйте: поставьте таймер на 20 минут после второго поражения.'},
+{id:'post-2',tag:'Разбор',min:4,title:'Как разобрать матч за пять минут',lead:'Один ID, три вопроса и один вывод на следующую игру.',body:['Не пересматривайте весь матч. Возьмите ID и ответьте на три вопроса: где я принял самое слабое решение, что получилось лучше обычного, что я сделаю иначе в следующей игре.','Вывод должен быть одним и конкретным: «не лезу в бой без ульты», а не «играть лучше». Расплывчатые выводы не работают.','Через десять разборов станет видно повторяющиеся ошибки. Обычно их две-три, и работать нужно именно с ними.'],cta:'Попробуйте: сохраните первый разбор в личном кабинете.',link:['cabinet','Открыть кабинет']},
+{id:'post-3',tag:'Самооценка',min:5,title:'MMR — это не ты',lead:'Рейтинг измеряет результат команды в одном режиме. Вас он не измеряет.',body:['Рейтинг зависит от тиммейтов, карты, пинга и состояния в конкретный вечер. Это шум, в который мы привыкли вчитывать смысл о собственной ценности.','Здоровая опора — несколько сфер сразу: дела, люди, тело, игры. Если держится только игровая, любая серия поражений бьёт по всему.','Полезный вопрос после игры: «что я узнал?» вместо «что это говорит обо мне?». Первый ведёт к росту, второй к самокритике.'],cta:'Попробуйте: сдвиньте ползунки в симуляторе опор на главной.',link:['demo','К симулятору']},
+{id:'post-4',tag:'Семья',min:4,title:'Как поговорить с подростком об играх',lead:'Любопытство работает лучше контроля.',body:['Вместо «опять сидишь в игре» спросите, что сегодня получилось и что было сложным. Подросток почувствует интерес, а не проверку, и расскажет больше.','Договаривайтесь заранее: «доиграй этот матч, и через 15 минут ужин». Онлайн-матч нельзя просто поставить на паузу, и это стоит учитывать.','Тревожный сигнал — когда игра несколько месяцев вытесняет сон, учёбу и общение. Тогда стоит обратиться к психологу.'],cta:'Подробнее — в гайде для родителей на главной.',link:['guides','К гайду']}];
+function renderBlog(h){const b=$('#blogBox'),i=POSTS.findIndex(p=>p.id===h);
+if(i<0){document.title='Блог — GameMirror';b.innerHTML='<h1 class="font-heading font-extrabold text-white">Блог</h1><p class="text-slate-400 text-sm mt-2">Короткие тексты о том, как играть и не терять опору.</p><div class="mt-8 space-y-4">'+POSTS.map(p=>`<a href="#${p.id}" class="glass-panel-interactive block p-6 rounded-2xl"><div class="text-xs text-brand-accent font-semibold">${p.tag} · ${p.min} мин</div><h2 class="font-heading font-extrabold text-white mt-2">${p.title}</h2><p class="text-sm text-slate-400 mt-2">${p.lead}</p></a>`).join('')+'</div>';return}
+const p=POSTS[i],n=POSTS[(i+1)%POSTS.length];document.title=p.title+' — GameMirror';
+b.innerHTML=`<a href="#blog" class="text-xs text-slate-400 hover:text-white">← Все статьи</a><div class="text-xs text-brand-accent font-semibold mt-6">${p.tag} · ${p.min} мин</div><h1 class="font-heading font-extrabold text-white mt-2">${p.title}</h1><p class="text-slate-300 mt-3">${p.lead}</p><div class="prose-gm">${p.body.map(t=>'<p>'+t+'</p>').join('')}</div><div class="mt-8 p-5 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 text-sm text-emerald-100">${p.cta} ${p.link?`<a class="underline font-semibold" href="#${p.link[0]}">${p.link[1]}</a>`:''}</div><a href="#${n.id}" class="glass-panel-interactive block p-5 rounded-2xl mt-8"><div class="text-xs text-slate-400">Следующая статья</div><div class="font-heading font-extrabold text-white text-sm mt-1">${n.title}</div></a>`}
+
+/* Отзывы */
+const SEED=[{n:'Алексей',r:5,t:'После двух поражений ставлю таймер на 20 минут. Вечера дома стали спокойнее.',c:'Дневник',d:1760000000000},{n:'Елена',r:5,t:'Поняла, что час в Stardew после работы снижает тревогу лучше всего остального.',c:'Тест-рефлексия',d:1763000000000},{n:'Марина',r:4,t:'Гайд для родителей помог перестать ругаться из-за пауз. Хотелось бы больше примеров фраз.',c:'Блог',d:1765000000000}];
+let rating=0,rf='all';
+const stars=$('#stars');function drawStars(){stars.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" class="star ${i<=rating?'on':''}" data-r="${i}" aria-label="${i} из 5">★</button>`).join('')}
+stars.addEventListener('click',e=>{const b=e.target.closest('.star');if(b){rating=+b.dataset.r;drawStars()}});drawStars();
+function renderRev(){const all=[...L('gm_reviews'),...SEED].sort((a,b)=>b.d-a.d),avg=all.reduce((s,x)=>s+x.r,0)/all.length;
+$('#revSummary').innerHTML=`<div><div class="font-heading text-2xl font-extrabold text-white">${avg.toFixed(1)} <span class="text-amber-400">★</span></div><div class="text-xs text-slate-400">${all.length} отзывов</div></div><div class="flex gap-2">${[['all','Все'],['5','5★'],['low','4★ и ниже']].map(f=>`<button data-f="${f[0]}" class="chip ${rf===f[0]?'on':''}">${f[1]}</button>`).join('')}</div>`;
+const l=all.filter(x=>rf==='all'||(rf==='5'?x.r===5:x.r<5));
+$('#revList').innerHTML=l.map(x=>`<article class="glass-panel p-5 rounded-2xl"><div class="flex justify-between gap-3 text-xs"><strong class="text-white text-sm">${esc(x.n)}</strong><span class="text-amber-400">${'★'.repeat(x.r)}<span class="text-slate-600">${'★'.repeat(5-x.r)}</span></span></div><p class="text-sm text-slate-300 mt-2 leading-relaxed">${esc(x.t)}</p><div class="text-[11px] text-slate-500 mt-2">${esc(x.c)} · ${fmt(x.d)}</div></article>`).join('')||'<p class="text-sm text-slate-500">Пока нет отзывов с такой оценкой.</p>'}
+$('#revSummary').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){rf=b.dataset.f;renderRev()}});
+$('#revForm').addEventListener('submit',e=>{e.preventDefault();if(!rating){toast('Поставьте оценку от 1 до 5 звёзд.','Нужна оценка');return}
+const a=L('gm_reviews');a.unshift({n:$('#revName').value.trim(),r:rating,t:$('#revText').value.trim(),c:$('#revTopic').value,d:Date.now()});S('gm_reviews',a);e.target.reset();rating=0;drawStars();rf='all';renderRev();toast('Отзыв опубликован.','Спасибо')});
+
+/* Кабинет */
+const TAGS=['Тильт','Позиция','Коммуникация','Усталость','Удачный план'],RES={win:['Победа','text-emerald-400'],lose:['Поражение','text-rose-400'],draw:['Ничья','text-slate-300']};
+const sel=new Set();let editing=null;
+function drawTags(){$('#cabTags').innerHTML=TAGS.map(t=>`<button type="button" data-t="${t}" class="chip ${sel.has(t)?'on':''}">${t}</button>`).join('')}drawTags();
+$('#cabTags').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;sel.has(b.dataset.t)?sel.delete(b.dataset.t):sel.add(b.dataset.t);drawTags()});
+function resetCab(){$('#cabForm').reset();sel.clear();drawTags();editing=null;$('#cabCancel').classList.add('hidden');$('#cabSave').textContent='Сохранить разбор'}
+function renderCab(){const a=L('gm_matches'),q=$('#cabQ').value.trim().toLowerCase(),w=a.filter(m=>m.r==='win').length;
+const cnt={};a.forEach(m=>m.g.forEach(t=>cnt[t]=(cnt[t]||0)+1));const top=Object.entries(cnt).sort((x,y)=>y[1]-x[1])[0];
+$('#cabStats').innerHTML=[['Разборов',a.length],['Побед',a.length?Math.round(w/a.length*100)+'%':'—'],['Частый тег',top?top[0]:'—']].map(s=>`<div class="glass-panel p-4 rounded-2xl"><div class="font-heading text-lg font-extrabold text-white truncate">${s[1]}</div><div class="text-[11px] text-slate-400">${s[0]}</div></div>`).join('');
+const l=a.filter(m=>!q||(m.id+m.game+m.n).toLowerCase().includes(q));
+$('#cabList').innerHTML=l.map(m=>`<article class="glass-panel p-5 rounded-2xl"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-mono text-sm text-white">#${esc(m.id)}</span> <span class="text-xs text-slate-400">${esc(m.game||'Игра не указана')}</span></div><span class="text-xs font-bold ${RES[m.r][1]}">${RES[m.r][0]}</span></div>${m.g.length?`<div class="flex gap-1.5 mt-2">${m.g.map(t=>`<span class="text-[11px] px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-200">${t}</span>`).join('')}</div>`:''}<p class="text-sm text-slate-300 mt-3 leading-relaxed whitespace-pre-line">${esc(m.n)}</p><div class="flex justify-between items-center mt-3 text-[11px] text-slate-500"><span>${fmt(m.d)}</span><span><button data-e="${esc(m.id)}" class="text-brand-accent mr-3">Изменить</button><button data-x="${esc(m.id)}" class="text-rose-400">Удалить</button></span></div></article>`).join('')||`<div class="glass-panel p-8 rounded-2xl text-center text-sm text-slate-400">${a.length?'Ничего не найдено.':'Здесь появятся ваши разборы. Введите ID первого матча слева.'}</div>`}
+$('#cabQ').addEventListener('input',renderCab);
+$('#cabList').addEventListener('click',e=>{const a=L('gm_matches'),x=e.target.dataset.x,ed=e.target.dataset.e;
+if(x){S('gm_matches',a.filter(m=>m.id!==x));renderCab();toast('Разбор удалён.','Удалено')}
+if(ed){const m=a.find(k=>k.id===ed);$('#cabId').value=m.id;$('#cabGame').value=m.game;$('#cabRes').value=m.r;$('#cabNote').value=m.n;sel.clear();m.g.forEach(t=>sel.add(t));drawTags();editing=m.id;$('#cabCancel').classList.remove('hidden');$('#cabSave').textContent='Обновить разбор';$('#cabForm').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+$('#cabCancel').addEventListener('click',resetCab);
+$('#cabForm').addEventListener('submit',e=>{e.preventDefault();const a=L('gm_matches'),id=$('#cabId').value.trim(),i=a.findIndex(m=>m.id===id),rec={id,game:$('#cabGame').value.trim(),r:$('#cabRes').value,g:[...sel],n:$('#cabNote').value.trim(),d:i>=0?a[i].d:Date.now()};
+if(i>=0)a[i]=rec;else a.unshift(rec);S('gm_matches',a);resetCab();renderCab();toast(i>=0?'Запись с этим ID обновлена.':'Разбор сохранён.','Сохранено')});
+
+/* Роутер */
+function route(){const h=location.hash.slice(1);let v='home';
+if(h==='blog'||h.startsWith('post-'))v='blog';else if(h==='feedback')v='feedback';else if(h==='cabinet')v='cabinet';
+document.querySelectorAll('[data-view]').forEach(e=>e.classList.toggle('hidden',e.dataset.view!==v));
+if(v==='blog')renderBlog(h);if(v==='feedback')renderRev();if(v==='cabinet')renderCab();
+if(v!=='blog')document.title={home:'GameMirror — дневник и гид влияния игр на самооценку',feedback:'Отзывы — GameMirror',cabinet:'Личный кабинет — GameMirror'}[v];
+const t=v==='home'&&h&&document.getElementById(h);t?t.scrollIntoView():window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
